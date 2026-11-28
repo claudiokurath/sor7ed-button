@@ -23,6 +23,14 @@ describe('private member transfer channel',()=>{
       calls.list.mockResolvedValue({contacts:[],deleted:[]});
       const result=await app.inject({method:'POST',url:'/api/internal/legacy-members',payload,headers:headers('legacy-members')});
       expect(result.statusCode).toBe(200);expect(result.headers['cache-control']).toBe('private, no-store');expect(calls.list).toHaveBeenCalledOnce();
+      const ack=JSON.stringify({operation:'crm-ack',id:'11111111-1111-4111-8111-111111111111',pageId:'41d0d6014acc8189b995e5effe185009',removed:true,failed:false});
+      const accepted=await app.inject({method:'POST',url:'/api/internal/legacy-members',payload:ack,headers:{...headers('legacy-members'),'x-sor7ed-signature':sign('legacy-members',ack)}});
+      expect(accepted.statusCode).toBe(200);expect(calls.ack).toHaveBeenCalledWith('11111111-1111-4111-8111-111111111111','41d0d6014acc8189b995e5effe185009',true,false);
+      const account={id:'11111111-1111-4111-8111-111111111111',email:'example@example.org',emailVerified:false,name:'Example',phone:null,phoneVerified:false,optedOut:false,lastInboundAt:null,signedUp:'2026-01-01T00:00:00.000Z',notionPageId:'41d0d6014acc8189b995e5effe185009',crmRemoved:true};
+      calls.import.mockResolvedValue({applied:false,members:1});
+      const input=JSON.stringify({operation:'import',apply:false,members:[account],saves:[]});
+      expect((await app.inject({method:'POST',url:'/api/internal/legacy-members',payload:input,headers:{...headers('legacy-members'),'x-sor7ed-signature':sign('legacy-members',input)}})).statusCode).toBe(200);
+      expect(calls.import).toHaveBeenCalledWith([account],[],false);
     } finally {if(previous===undefined)delete process.env['WHATSAPP_RELAY_SECRET'];else process.env['WHATSAPP_RELAY_SECRET']=previous;await app.close();}
   });
 });

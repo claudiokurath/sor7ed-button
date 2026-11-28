@@ -2,14 +2,15 @@ import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { verifyRelay, importLegacyMembers, listMemberCrmContacts, acknowledgeMemberCrm } from '@sor7ed/core';
 
+const notionId=z.string().regex(/^(?:[a-f0-9]{32}|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$/i);
 const member=z.object({id:z.uuid(),email:z.email().nullable(),emailVerified:z.boolean(),name:z.string().max(500),
   phone:z.string().regex(/^\+?\d{7,15}$/).nullable(),phoneVerified:z.boolean(),optedOut:z.boolean(),
-  lastInboundAt:z.iso.datetime().nullable(),signedUp:z.iso.datetime(),notionPageId:z.uuid().nullable(),crmRemoved:z.boolean()}).strict();
+  lastInboundAt:z.iso.datetime().nullable(),signedUp:z.iso.datetime(),notionPageId:notionId.nullable(),crmRemoved:z.boolean()}).strict();
 const save=z.object({id:z.uuid(),userId:z.uuid().nullable(),url:z.string().max(4000),title:z.string().max(2000),savedAt:z.iso.datetime()}).strict();
 const operations=z.discriminatedUnion('operation',[
   z.object({operation:z.literal('import'),apply:z.boolean(),members:z.array(member).max(100),saves:z.array(save).max(1000)}).strict(),
   z.object({operation:z.literal('crm-list')}).strict(),
-  z.object({operation:z.literal('crm-ack'),id:z.uuid(),pageId:z.uuid().nullable(),removed:z.boolean(),failed:z.boolean()}).strict(),
+  z.object({operation:z.literal('crm-ack'),id:z.uuid(),pageId:notionId.nullable(),removed:z.boolean(),failed:z.boolean()}).strict(),
 ]);
 
 /** An admin-to-admin channel using the existing purpose-bound relay trust.
