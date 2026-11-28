@@ -5,7 +5,10 @@ export type ShareCapture = SharedLink & { flowId: string; expiresAt: number };
 /** Accept one public HTTP(S) link, never files, arbitrary schemes or credentials. */
 export function sharedLink(payload: SharePayload): SharedLink {
   if (payload.files?.length) throw new Error('Share a web link with SOR7ED. Files and photos are not supported yet.');
-  const text = payload.webUrl?.trim() || payload.text?.trim() || '';
+  // Android's helper may truncate URLs at punctuation/unicode when extracting
+  // webUrl. Prefer the actual shared text whenever it contains a URL.
+  const rawText = payload.text?.trim() || '';
+  const text = /https?:\/\//i.test(rawText) ? rawText : payload.webUrl?.trim() || rawText;
   const candidates = [...text.matchAll(/https?:\/\/[^\s<>"\u0000-\u001f]+/gi)].map(match => match[0]);
   const urls = [...new Set(candidates)];
   if (urls.length !== 1) throw new Error('Choose one web link to keep, then share it with SOR7ED.');

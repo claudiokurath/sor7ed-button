@@ -11,6 +11,8 @@ test('URL and text shares keep the original destination and use a safe title fal
   assert.deepEqual(sharedLink({ webUrl: capture.url, meta: { title: capture.title } }), { url: capture.url, title: capture.title });
   assert.deepEqual(sharedLink({ text: 'Read this https://example.org/article' }), { url: 'https://example.org/article', title: 'example.org' });
   assert.equal(sharedLink({ text: 'https://example.org/a https://example.org/a' }).url, 'https://example.org/a');
+  assert.equal(sharedLink({ text: 'https://example.org/a!b?next=x:y', webUrl: 'https://example.org/a' }).url, 'https://example.org/a!b?next=x:y');
+  assert.throws(() => sharedLink({ text: 'https://example.org https://other.org', webUrl: 'https://example.org' }));
   for (const payload of [{ text: 'hello' }, { text: 'file:///private/file' }, { text: 'https://user:pass@example.org' }, { text: 'https://example.org https://other.org' }, { webUrl: 'https://example.org', files: [{}] }, { text: 'https://example.org/' + 'x'.repeat(2000) }]) {
     assert.throws(() => sharedLink(payload));
   }
