@@ -1,6 +1,7 @@
 # Agent notes — SORTED
 
 ## Product boundary
+Owner decision, 28 November 2026: consolidate to one member database, targeting the existing SOR7ED Supabase Postgres project while preserving the current button account authority. This is not yet a live migration. See `docs/member-database-consolidation.md` for verified state, schema collisions, blocked source access and cutover requirements. Notion is a CRM projection; do not create a parallel member identity for each product.
 Sorted's main hub is sor7ed.com: central member account, Button and SOR7ED Links extension. PlanetSorted remains a separate public tools/guidebooks website, with no separate member sign-in.
 Do not copy secrets from planetsorted. Do not merge into that monorepo without an explicit decision.
 
