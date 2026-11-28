@@ -4,7 +4,7 @@ import { ACCOUNT_URL } from '@/lib/account-navigation';
 
 // The website prevents framing. Use its real first-party account, not an iframe
 // or an imitation local session, in Expo's optional browser preview.
-export default function AccountScreen() {
+export default function AccountScreen(_props: { shareCapture?: import('@/lib/shared-link').ShareCapture }) {
   const [error, setError] = React.useState('');
   return <View style={styles.root}>
     <Text style={styles.title}>YOUR SOR7ED ACCOUNT</Text>

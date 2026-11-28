@@ -4,14 +4,17 @@ import { WebView, WebViewMessageEvent } from 'react-native-webview';
 import { useFocusEffect } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ACCOUNT_URL, navigationTarget, whatsappTarget, WHATSAPP_BRIDGE } from '@/lib/account-navigation';
+import { shareApprovalScript, shareSaveUrl, type ShareCapture } from '@/lib/shared-link';
 
-export default function AccountScreen() {
+export default function AccountScreen({ shareCapture }: { shareCapture?: ShareCapture }) {
   const web = useRef<WebView<Record<never, never>>>(null);
   const insets = useSafeAreaInsets();
   const [canGoBack, setCanGoBack] = useState(false);
   const [failed, setFailed] = useState(false);
   const [notice, setNotice] = useState('');
   const [attempt, setAttempt] = useState(0);
+  const initialUrl = shareCapture ? shareSaveUrl(shareCapture) : ACCOUNT_URL;
+  const injectedScript = WHATSAPP_BRIDGE + (shareCapture ? shareApprovalScript(shareCapture) : '');
 
   useFocusEffect(useCallback(() => {
     const handler = BackHandler.addEventListener('hardwareBackPress', () => {
@@ -42,18 +45,18 @@ export default function AccountScreen() {
   }
 
   return (
-    <View style={[styles.root, { paddingTop: insets.top }]}>
-      <View style={styles.toolbar}>
+    <View style={[styles.root, { paddingTop: shareCapture ? 0 : insets.top, paddingBottom: shareCapture ? 0 : 70 }]}>
+      {!shareCapture ? <View style={styles.toolbar}>
         <Text style={styles.heading}>YOUR SOR7ED ACCOUNT</Text>
         <Pressable accessibilityRole="button" onPress={() => void openExternal(ACCOUNT_URL)} style={styles.browserButton}>
           <Text style={styles.browserText}>OPEN IN BROWSER</Text>
         </Pressable>
-      </View>
+      </View> : null}
       {notice ? <Text accessibilityRole="alert" style={styles.notice}>{notice}</Text> : null}
       {failed ? (
         <View style={styles.error}>
           <Text style={styles.heading}>LET’S RECONNECT</Text>
-          <Text style={styles.body}>Your account could not load. Your saved items are still in your SOR7ED account.</Text>
+          <Text style={styles.body}>{shareCapture ? 'The save screen could not load. This link has not been confirmed saved. Check your connection and try again.' : 'Your account could not load. Your saved items are still in your SOR7ED account.'}</Text>
           <Pressable accessibilityRole="button" style={styles.retry} onPress={() => { setFailed(false); setAttempt((value) => value + 1); }}>
             <Text style={styles.retryText}>TRY AGAIN</Text>
           </Pressable>
@@ -62,7 +65,7 @@ export default function AccountScreen() {
         <WebView<Record<never, never>>
           ref={web}
           key={attempt}
-          source={{ uri: ACCOUNT_URL }}
+          source={{ uri: initialUrl }}
           style={styles.web}
           originWhitelist={['*']}
           sharedCookiesEnabled
@@ -70,8 +73,8 @@ export default function AccountScreen() {
           mixedContentMode="never"
           allowFileAccess={false}
           javaScriptCanOpenWindowsAutomatically
-          injectedJavaScriptBeforeContentLoaded={WHATSAPP_BRIDGE}
-          injectedJavaScript={WHATSAPP_BRIDGE}
+          injectedJavaScriptBeforeContentLoaded={injectedScript}
+          injectedJavaScript={injectedScript}
           onMessage={onMessage}
           onShouldStartLoadWithRequest={(request) => {
             const target = navigationTarget(request.url);

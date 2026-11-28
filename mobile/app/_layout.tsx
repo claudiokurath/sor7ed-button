@@ -8,6 +8,9 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { LibraryProvider } from '@/context/LibraryContext';
+import { ShareIntentProvider } from 'expo-share-intent';
+import { Platform } from 'react-native';
+import ShareReceiver from '@/components/ShareReceiver';
 
 export const unstable_settings = {
   anchor: '(tabs)',
@@ -36,6 +39,7 @@ export default function RootLayout() {
   if (!fontsLoaded && !fontError) return null;
 
   return (
+    <ShareIntentProvider options={{ resetOnBackground: false, disabled: Platform.OS === 'web' }}>
     <SafeAreaProvider>
       <ErrorBoundary>
         <QueryClientProvider client={queryClient}>
@@ -43,11 +47,13 @@ export default function RootLayout() {
               <GestureHandlerRootView style={{ flex: 1 }}>
                 <KeyboardProvider>
                   <RootLayoutNav />
+                  <ShareReceiver />
                 </KeyboardProvider>
               </GestureHandlerRootView>
             </LibraryProvider>
         </QueryClientProvider>
       </ErrorBoundary>
     </SafeAreaProvider>
+    </ShareIntentProvider>
   );
 }
