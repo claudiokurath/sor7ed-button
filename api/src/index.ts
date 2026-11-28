@@ -13,6 +13,7 @@ import { itemLookupRoutes } from "./routes/item-lookup.js";
 import { cardImageRoutes } from "./routes/card-images.js";
 import { planetSortedRoutes } from "./routes/planet-sorted.js";
 import { consumerRoutes } from "./routes/consumer.js";
+import { memberImportRoutes } from "./routes/member-import.js";
 import { partnerRoutes } from "./routes/partner.js";
 import { UPLOAD_DIR, isUsingLocalDiskUploads, assertRequiredEnv, db } from "@sor7ed/core";
 import { sql } from "drizzle-orm";
@@ -36,7 +37,7 @@ const app = Fastify({
     // app.log.* calls elsewhere that pass PII directly — those need
     // fixing at the call site (see webhook.ts).
     redact: {
-      paths: ["req.headers.cookie", "req.headers.authorization", "req.body.whatsappNumber", "req.body.phoneNumber", "req.body.proof", "req.body.code", "req.body.token", "req.body.partnerApiKey", "req.body.pageUrl"],
+      paths: ["req.headers.cookie", "req.headers.authorization", 'req.headers["x-sor7ed-signature"]', "req.body"],
       censor: "[REDACTED]",
     },
   },
@@ -116,6 +117,7 @@ await app.register(cardImageRoutes);
 await app.register(partnerRoutes);
 await app.register(consumerRoutes);
 await app.register(planetSortedRoutes);
+await app.register(memberImportRoutes);
 
 const port = Number(process.env["PORT"] ?? 3001);
 
