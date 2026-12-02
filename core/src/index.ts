@@ -22,3 +22,4 @@ export * from "./whatsapp/card-images.js";
 export * from "./funnel-policy.js";
 export * from "./funnel.js";
 export * from "./nudge-copy.js";
+export * from "./legacy-members.js";

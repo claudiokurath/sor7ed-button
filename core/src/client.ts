@@ -3,7 +3,7 @@ import pg from "pg";
 import * as schema from "./schema.js";
 import { attachDatabasePool } from "@vercel/functions";
 
-const pool = new pg.Pool({
+export const pool = new pg.Pool({
   connectionString: process.env["DATABASE_URL"],
   max: 10,
   idleTimeoutMillis: 30_000,

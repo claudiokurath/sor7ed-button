@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
+import HomeNav from "../_home/HomeNav";
+import HeroScribble from "../_home/HeroScribble";
+import HeroDemo from "../_home/HeroDemo";
+import "../_home/home.css";
 import styles from "./links.module.css";
 
 const storeUrl =
   "https://chromewebstore.google.com/detail/plljajhlkagokdjdmajiichjcjhmnhef";
 
 export const metadata: Metadata = {
-  title: "SOR7ED Links (Sorted Links) — Save to WhatsApp",
+  title: "SOR7ED Links — Save to WhatsApp",
   description:
-    "That article you meant to read. That video worth another look. Keep useful links in WhatsApp with SOR7ED Links, pronounced Sorted Links.",
+    "That article you meant to read. That video worth another look. Keep useful links in WhatsApp with SOR7ED Links.",
   alternates: { canonical: "https://www.sor7ed.com/links" },
   openGraph: {
     type: "website",
@@ -33,66 +37,33 @@ export const metadata: Metadata = {
 
 export default function LinksPage() {
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} s7`} id="top">
       <a className={styles.skip} href="#links-main">
         Skip to content
       </a>
-      <header className={styles.header}>
-        <a href="/" aria-label="Sorted home">
-          <img
-            src="/static/sor7ed-logo-white.png"
-            width="1832"
-            height="430"
-            alt="SOR7ED"
-          />
-        </a>
-        <nav aria-label="Links navigation">
-          <a href="/about">About Sorted</a>
-          <a href="/signin">Member sign-in</a>
-        </nav>
-      </header>
+      <HomeNav linksPage />
       <main id="links-main">
         <section className={styles.hero} aria-labelledby="links-heading">
-          <h1
-            className={styles.lockup}
-            id="links-heading"
-            aria-label="SOR7ED Links, pronounced Sorted Links"
-          >
-            <img
-              className={styles.scribble}
-              src="/static/tangle-white.png"
-              alt=""
-              width="724"
-              height="748"
-            />
-            <span className={styles.logoText}>
-              <span className={styles.links}>LINKS</span>
-              <span className={styles.tagline}>
-                See it. Send it.{" "}
-                <img
-                  src="/static/sor7ed-logo-white.png"
-                  alt="SOR7ED."
-                  width="1832"
-                  height="430"
-                />
-              </span>
-            </span>
+          <HeroScribble />
+          <p className={styles.eyebrow}>SOR7ED Links</p>
+          <h1 className={styles.heading} id="links-heading">
+            <span>Keep the good stuff.</span>
+            <span>In your <em>WhatsApp.</em></span>
           </h1>
-          <h2>Keep the good stuff.</h2>
           <p className={styles.intro}>
             That article you meant to read. That video worth another look. Give
             it a place you’ll remember to check: your WhatsApp thread.
           </p>
           <a className={styles.primary} href={storeUrl}>
-            Add to Chrome <span aria-hidden="true">↗</span>
+            Add to Chrome <span className={styles.arrow} aria-hidden="true">↗</span>
           </a>
           <p className={styles.requirements}>
-            For desktop Chrome. A Sorted account and WhatsApp connection are
+            For desktop Chrome. A SOR7ED account and WhatsApp connection are
             required.
           </p>
         </section>
 
-        <section className={styles.stepsSection} aria-labelledby="how-heading">
+        <section id="how-it-works" className={styles.stepsSection} aria-labelledby="how-heading">
           <div className={styles.inner}>
             <p className={styles.eyebrow}>
               Keep it now. Come back when you’re ready.
@@ -119,7 +90,7 @@ export default function LinksPage() {
                 <span aria-hidden="true">03</span>
                 <h3>Find it in your thread.</h3>
                 <p>
-                  Receive the link in WhatsApp. Your Sorted account keeps a
+                  Receive the link in WhatsApp. Your SOR7ED account keeps a
                   backup history too.
                 </p>
               </li>
@@ -127,6 +98,9 @@ export default function LinksPage() {
           </div>
         </section>
 
+        <section id="demo" className="s7-wrap s7-home-demo" aria-label="Try saving a sample link">
+          <HeroDemo />
+        </section>
         <section className={styles.details} aria-labelledby="yours-heading">
           <div>
             <p className={styles.eyebrow}>Your thread. Your links.</p>
@@ -134,7 +108,7 @@ export default function LinksPage() {
             <p>
               Keep the useful things that otherwise disappear into open tabs,
               screenshots and “I’ll find it later”. Revisit or remove saved
-              links from your central Sorted account.
+              links from your central SOR7ED account.
             </p>
             <a className={styles.secondary} href="/account">
               Go to your account <span aria-hidden="true">→</span>
@@ -144,9 +118,9 @@ export default function LinksPage() {
             <details>
               <summary>Do I need an account?</summary>
               <p>
-                Yes. Sign in to Sorted and connect WhatsApp when prompted. You
+                Yes. Sign in to SOR7ED and connect WhatsApp when prompted. You
                 may occasionally need to reconnect before sending. Planet
-                Sorted’s tools and guidebooks website has no separate member
+                SOR7ED’s tools and guidebooks website has no separate member
                 sign-in.
               </p>
             </details>
@@ -178,10 +152,10 @@ export default function LinksPage() {
         </section>
       </main>
       <footer className={styles.footer}>
-        <a href="/">Sorted hub</a>
+        <a href="/">SOR7ED hub</a>
         <a href="/privacy-policy">Privacy</a>
         <a href="/button-terms">Terms</a>
-        <a href="https://www.planetsorted.com">Planet Sorted ↗</a>
+        <a href="https://www.planetsorted.com">Planet SOR7ED ↗</a>
       </footer>
     </div>
   );
