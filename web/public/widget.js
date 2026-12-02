@@ -2,8 +2,11 @@
 // Style-isolated (all rules scoped under .s7-widget), single self-hosted
 // font request (JetBrains Mono, non-blocking), otherwise dependency-free.
 //
-// Visual design: hand-drawn "tangle" mark that resolves into a tick on
-// save, ported from sorted-button/sorted-button.html (v9). The animation
+// Visual design: hand-drawn "tangle" mark that winds itself in and resolves
+// into a tick on save. Publishers pick their own version with data-style
+// (pill | outline | mark), data-size (sm | md | lg), data-shape
+// (round | square) and colours (data-color, data-bg, data-text, data-tick);
+// see docs/button-styles.md and the builder at /button/make. The animation
 // only plays after WhatsApp accepts a message (or an explicitly labelled
 // simulation). Provider acceptance is not a delivery receipt.
 //
@@ -30,7 +33,8 @@
   })();
 
   var TANGLE_URL = BASE + "/static/tangle.png";
-  var IN = 620, OUT = 420, HOLD = 2400, TICK_AT = 0.28;
+  var IN = 900, OUT = 420, HOLD = 2400, TICK_AT = 0.55;
+  var STYLES = { pill: 1, outline: 1, mark: 1 }, SIZES = { sm: 44, md: 56, lg: 68 };
 
   function ease(p) { return 1 - Math.pow(1 - p, 3.2); } // ≈ cubic-bezier(.16,1,.3,1)
 
@@ -43,36 +47,66 @@
     style.textContent = [
       ".s7-widget{",
       "--s7-ink:#221e18;--s7-accent:#FFBA2E;--s7-muted:#897f6e;--s7-line:#e1d8c6;",
-      "--s7-ease:cubic-bezier(0.16,1,0.3,1);--s7-mark:56px;--s7-t:0;--s7-td:0;",
-      "display:inline-flex;align-items:center;justify-content:center;gap:14px;",
+      "--s7-ease:cubic-bezier(0.16,1,0.3,1);--s7-mark:56px;--s7-h:56px;--s7-t:0;--s7-td:0;",
+      "display:inline-flex;align-items:center;justify-content:center;",
       "font-family:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;",
       "}",
-      ".s7-widget[data-status='failed'] .s7-widget__label,",
-      ".s7-widget[data-status='unknown'] .s7-widget__label{color:var(--s7-muted);}",
-      ".s7-widget__label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;",
-      "white-space:nowrap;color:var(--s7-muted);color:color-mix(in oklab,var(--s7-muted),var(--s7-accent) calc(var(--s7-td)*100%));",
-      "transition:color 0.32s var(--s7-ease);}",
-      ".s7-widget[data-status=accepted] .s7-widget__label{text-transform:none;}",
-      ".s7-widget__label--lead{text-align:right;}",
-      ".s7-widget__btn{appearance:none;width:calc(var(--s7-mark) + 16px);height:calc(var(--s7-mark) + 16px);",
-      "padding:0;border:none;background:transparent;border-radius:50%;display:inline-flex;",
-      "align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;",
-      "transition:transform 0.2s var(--s7-ease);}",
-      ".s7-widget__btn:active{transform:scale(0.96);}",
-      ".s7-widget__btn:focus-visible{outline:1px solid var(--s7-accent);outline-offset:3px;}",
-      ".s7-widget__mark{position:relative;display:block;width:var(--s7-mark);height:var(--s7-mark);",
+      ".s7-widget__btn{appearance:none;margin:0;font:inherit;color:inherit;border:none;background:transparent;",
+      "display:inline-flex;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;",
+      "transition:transform 0.2s var(--s7-ease),box-shadow 0.2s var(--s7-ease),background-color 0.32s var(--s7-ease);}",
+      ".s7-widget__btn:active{transform:scale(0.97);}",
+      ".s7-widget__btn:focus-visible{outline:2px solid var(--s7-accent);outline-offset:3px;}",
+      ".s7-widget__label:empty{display:none;}",
+      ".s7-widget__mark{position:relative;display:block;flex:none;width:var(--s7-mark);height:var(--s7-mark);",
       "transition:transform 0.6s var(--s7-ease);}",
-      ".s7-widget__mark:hover{transform:rotate(-3deg) scale(1.03);}",
-      ".s7-widget__tangle{position:absolute;inset:0;width:100%;height:100%;transform-origin:52% 54%;",
-      "opacity:calc(1 - var(--s7-t));transform:scale(calc(1 - 0.12*var(--s7-t))) rotate(calc(var(--s7-t)*-8deg));}",
+      ".s7-widget__btn:hover .s7-widget__mark{transform:rotate(-6deg) scale(1.04);}",
+      // the tangle winds itself in (spins and shrinks to nothing), then the tick draws
+      // The tangle is a mask filled with --s7-tick, so scribble and tick are always
+      // the same colour and stay visible on any disc colour the publisher picks.
+      ".s7-widget__tangle{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 50%;",
+      "background:var(--s7-tick,#0A0A0A);-webkit-mask:var(--s7-tangle) center/100% no-repeat;mask:var(--s7-tangle) center/100% no-repeat;",
+      "opacity:calc(1 - var(--s7-td));transform:rotate(calc(var(--s7-t)*-600deg)) scale(calc(1 - var(--s7-t)*0.999));}",
       ".s7-widget__tick{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:var(--s7-td);}",
       ".s7-widget__tick path{fill:none;stroke:var(--s7-accent);stroke-width:2.6;stroke-linecap:round;",
       "stroke-linejoin:round;stroke-dasharray:46;stroke-dashoffset:calc(46px*(1 - var(--s7-td)));}",
+      // ── style: mark (the original quiet look: labels either side of the tangle)
+      ".s7-widget[data-style=mark] .s7-widget__btn{gap:14px;padding:0;}",
+      ".s7-widget[data-style=mark] .s7-widget__mark{margin:8px;}",
+      ".s7-widget[data-style=mark] .s7-widget__tangle{background:var(--s7-ink);}",
+      ".s7-widget__label{white-space:nowrap;}",
+      ".s7-widget[data-style=mark] .s7-widget__label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;",
+      "color:var(--s7-muted);color:color-mix(in oklab,var(--s7-muted),var(--s7-accent) calc(var(--s7-td)*100%));",
+      "transition:color 0.32s var(--s7-ease);}",
+      ".s7-widget[data-style=mark][data-status=accepted] .s7-widget__label{text-transform:none;}",
+      ".s7-widget[data-status='failed'] .s7-widget__label,",
+      ".s7-widget[data-status='unknown'] .s7-widget__label{color:var(--s7-muted);}",
+      // ── styles: pill + outline (the tangle sits in a filled disc, tick drawn on top)
+      ".s7-widget[data-style=pill] .s7-widget__btn,.s7-widget[data-style=outline] .s7-widget__btn{",
+      "box-sizing:border-box;height:var(--s7-h);gap:calc(var(--s7-h)*0.22);",
+      "padding:0 calc(var(--s7-h)*0.42) 0 calc(var(--s7-h)*0.12);border-radius:var(--s7-radius,999px);}",
+      ".s7-widget[data-style=pill] .s7-widget__btn{background:var(--s7-bg,#0A0A0A);color:var(--s7-fg,#FFFFFF);",
+      "box-shadow:0 6px 18px rgba(0,0,0,0.16);}",
+      ".s7-widget[data-style=pill] .s7-widget__btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(0,0,0,0.2);}",
+      ".s7-widget[data-style=outline] .s7-widget__btn{background:var(--s7-bg,transparent);color:var(--s7-fg,currentColor);",
+      "border:2px solid var(--s7-accent);}",
+      ".s7-widget[data-style=pill] .s7-widget__mark,.s7-widget[data-style=outline] .s7-widget__mark{",
+      "--s7-mark:calc(var(--s7-h) - 2*var(--s7-h)*0.12);order:-1;border-radius:50%;background:var(--s7-accent);overflow:hidden;}",
+      ".s7-widget[data-style=pill] .s7-widget__tangle,.s7-widget[data-style=outline] .s7-widget__tangle{",
+      "-webkit-mask-size:128%;mask-size:128%;}",
+      ".s7-widget[data-style=pill] .s7-widget__tick path,.s7-widget[data-style=outline] .s7-widget__tick path{",
+      "stroke:var(--s7-tick,#0A0A0A);stroke-width:4.4;}",
+      ".s7-widget[data-style=pill] .s7-widget__label--lead,.s7-widget[data-style=outline] .s7-widget__label--lead{",
+      "font-family:'S7 Anton',Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;",
+      "letter-spacing:0.02em;font-size:calc(var(--s7-h)*0.4);line-height:1;}",
+      ".s7-widget[data-style=pill] .s7-widget__label--trail,.s7-widget[data-style=outline] .s7-widget__label--trail{",
+      "font-family:'S7 Jost',Jost,system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:500;",
+      "font-size:calc(var(--s7-h)*0.25);color:var(--s7-sub,var(--s7-accent));}",
       ".s7-widget__sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;",
       "clip:rect(0,0,0,0);white-space:nowrap;border:0;}",
       "@media(prefers-reduced-motion:reduce){.s7-widget .s7-widget__mark,",
       ".s7-widget .s7-widget__btn,.s7-widget .s7-widget__label{transition:none;}",
-      ".s7-widget .s7-widget__mark:hover,.s7-widget .s7-widget__btn:active{transform:none;}}"
+      ".s7-widget .s7-widget__btn:hover .s7-widget__mark,.s7-widget .s7-widget__btn:active,",
+      ".s7-widget[data-style=pill] .s7-widget__btn:hover{transform:none;}}"
     ].join("");
     if (WIDGET_SCRIPT && WIDGET_SCRIPT.nonce) style.nonce = WIDGET_SCRIPT.nonce;
     document.head.appendChild(style);
@@ -115,8 +149,29 @@
       // all. Marketing/sales entry point, not a real partner feature.
       isDemo: script ? script.getAttribute("data-demo") === "true" : false,
       leadLabel: script ? (script.getAttribute("data-label") || "Keep in WhatsApp") : "Keep in WhatsApp",
-      accentColor: script ? (script.getAttribute("data-color") || "#FFBA2E") : "#FFBA2E"
+      accentColor: cssColor(script && script.getAttribute("data-color")) || "#FFBA2E",
+      // Publisher-built version (see /button/make). Unknown values fall back
+      // to the defaults rather than breaking the button.
+      style: oneOf(script && script.getAttribute("data-style"), STYLES, "pill"),
+      size: oneOf(script && script.getAttribute("data-size"), SIZES, "md"),
+      shape: script && script.getAttribute("data-shape") === "square" ? "square" : "round",
+      sub: script ? script.getAttribute("data-sub") : null,
+      bg: cssColor(script && script.getAttribute("data-bg")),
+      text: cssColor(script && script.getAttribute("data-text")),
+      tick: cssColor(script && script.getAttribute("data-tick"))
     };
+  }
+
+  function oneOf(value, allowed, fallback) {
+    return value && Object.prototype.hasOwnProperty.call(allowed, value) ? value : fallback;
+  }
+
+  // Colours come from publisher markup and go straight into CSS custom
+  // properties, so accept only plain colour syntax (hex, names, rgb/hsl()).
+  function cssColor(value) {
+    if (!value) return null;
+    value = String(value).trim();
+    return /^(#[0-9a-fA-F]{3,8}|[a-zA-Z]{3,20}|(rgb|rgba|hsl|hsla)\([0-9.,%\s/]+\))$/.test(value) ? value : null;
   }
 
   function getPageMeta(target) {
@@ -302,7 +357,7 @@
     var live = root.querySelector("[data-s7-live]");
     var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     var restLead = lead.getAttribute("data-s7-rest-text");
-    var restTrail = "tap the mark";
+    var restTrail = trail ? trail.getAttribute("data-s7-rest-text") : "";
 
     function paint(v) {
       var td = Math.max(0, Math.min(1, (v - TICK_AT) / (1 - TICK_AT)));
@@ -347,7 +402,15 @@
     var root = document.createElement("div");
     root.className = "s7-widget";
     root.setAttribute("data-status", "idle");
+    root.setAttribute("data-style", partnerMeta.style);
+    root.style.setProperty("--s7-tangle", 'url("' + TANGLE_URL + '")');
     root.style.setProperty("--s7-accent", partnerMeta.accentColor);
+    root.style.setProperty("--s7-h", SIZES[partnerMeta.size] + "px");
+    if (partnerMeta.style === "mark" && partnerMeta.size !== "md") root.style.setProperty("--s7-mark", SIZES[partnerMeta.size] + "px");
+    if (partnerMeta.shape === "square") root.style.setProperty("--s7-radius", Math.round(SIZES[partnerMeta.size] * 0.22) + "px");
+    if (partnerMeta.bg) root.style.setProperty("--s7-bg", partnerMeta.bg);
+    if (partnerMeta.text) root.style.setProperty("--s7-fg", partnerMeta.text);
+    if (partnerMeta.tick) root.style.setProperty("--s7-tick", partnerMeta.tick);
 
     var lead = document.createElement("span");
     lead.className = "s7-widget__label s7-widget__label--lead";
@@ -363,11 +426,9 @@
     var mark = document.createElement("span");
     mark.className = "s7-widget__mark";
 
-    var img = document.createElement("img");
+    var img = document.createElement("span");
     img.className = "s7-widget__tangle";
-    img.src = TANGLE_URL;
-    img.alt = "";
-    img.draggable = false;
+    img.setAttribute("aria-hidden", "true");
 
     var svgNs = "http://www.w3.org/2000/svg";
     var svg = document.createElementNS(svgNs, "svg");
@@ -380,12 +441,15 @@
 
     mark.appendChild(img);
     mark.appendChild(svg);
-    btn.appendChild(mark);
 
+    // The quiet "mark" style keeps its original prompt; pills show an
+    // optional sub-line (data-sub, e.g. "to WhatsApp") or nothing.
+    var restTrail = partnerMeta.sub !== null ? partnerMeta.sub : (partnerMeta.style === "mark" ? "tap the mark" : "");
     var trail = document.createElement("span");
-    trail.className = "s7-widget__label";
+    trail.className = "s7-widget__label s7-widget__label--trail";
     trail.setAttribute("data-s7-trail", "");
-    trail.textContent = "tap the mark";
+    trail.setAttribute("data-s7-rest-text", restTrail);
+    trail.textContent = restTrail;
 
     // Polite live region — the visual change on save is quiet (a small
     // icon swap), so screen reader users get an explicit announcement too.
@@ -395,10 +459,13 @@
     live.setAttribute("role", "status");
     live.setAttribute("aria-live", "polite");
 
-    root.appendChild(lead);
-    root.appendChild(btn);
-    root.appendChild(trail);
+    // The whole button is the tap target: labels live inside it, and each
+    // style lays the parts out with CSS (pills put the mark first).
+    btn.appendChild(lead);
+    btn.appendChild(mark);
+    btn.appendChild(trail);
     root.appendChild(live);
+    root.appendChild(btn);
 
     attachSaveFlow(root, btn, partnerMeta, target);
     funnelEvent("widget_impression", partnerMeta, getPageMeta(target));

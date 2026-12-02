@@ -61,25 +61,25 @@ export default function DemoPage() {
 
       <div style={{ textAlign: "center" }}>
         <a
-          href="/dashboard"
+          href="/button/make"
           style={{
             display: "inline-block",
-            padding: "12px 24px",
-            background: "#25D366",
-            color: "#fff",
-            borderRadius: 8,
+            padding: "14px 26px",
+            background: "#0A0A0A",
+            color: "#FFBA2E",
+            borderRadius: 999,
             fontWeight: 700,
             textDecoration: "none",
           }}
         >
-          Get this on my own site →
+          Make your own version →
         </a>
       </div>
 
       {/* The exact snippet a real partner pastes — data-demo="true" is the
           only thing that differs from a live embed, and it's what routes
           the click to the simulated flow above instead of the real one. */}
-      <Script src="/widget.js" data-demo="true" data-label="Save this article" strategy="afterInteractive" />
+      <Script src="/widget.js" data-demo="true" data-label="Save it" data-sub="to WhatsApp" strategy="afterInteractive" />
     </main>
   );
 }
