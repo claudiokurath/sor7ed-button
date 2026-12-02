@@ -69,5 +69,23 @@ limit. Keep both caps visible rather than silently dropping records.
 
 ## Production evidence
 
-Pending deployed audit/import. Do not describe preparation or passing unit tests
-as a completed live transfer.
+Verified in production on 28 November 2026 at 16:43 UTC/London:
+
+- Audit: 25 members, 24 new records, 1 verified existing-account link; 19 owned
+  saves and 2 ownerless records. No writes occurred during audit.
+- Import: 24 member records created, 1 linked; 19 saves entered member history,
+  2 were preserved in the internal unassigned archive; 0 WhatsApp messages sent.
+- Repeat import: 0 new members/saves, 25 already-imported members and all 21
+  saves recognized. This proves retry idempotency against the live destination.
+- Canonical Notion sync: 11 contacts updated, 18 removed pages preserved,
+  0 failures. An existing Notion page was read back with its Button User ID and
+  a new Last Synced timestamp. Specific member identification requires a signup
+  email or WhatsApp number; a name-only search is insufficient.
+- Planet Sorted's old signup POST returned 410 with the SOR7ED account URL.
+  Source records remain intact for recovery, but are no longer the CRM job's
+  member source. Planet Sorted and the button remain separate projects.
+
+Evidence: planetsorted Actions runs 46166463565 (audit), 46166538283 (import),
+46166646223 (repeat) and 46166648679 (canonical CRM). The first audit setup was
+fixed in planetsorted PR 130; compact legacy Notion IDs were supported in
+sor7ed-button PR 46 before any import was applied.
