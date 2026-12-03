@@ -70,6 +70,7 @@ assert.deepEqual(manifest.permissions, [
   "scripting",
   "contextMenus",
 ]);
+for (const namespace of ["chrome", "browser"]) {
 const opened = [];
 let toolbar, menu, updated;
 const closed = [];
@@ -95,7 +96,7 @@ const source = readFileSync("extension/background.js", "utf8").replaceAll(
   "export ",
   "",
 );
-const runtime = vm.createContext({ chrome, crypto: webcrypto, URL, setTimeout, location: { origin: 'https://outside.example', pathname: '/save/extension' }, sessionStorage: storage, window: { dispatchEvent() {} }, Event: class {} });
+const runtime = vm.createContext({ [namespace]: chrome, crypto: webcrypto, URL, setTimeout, location: { origin: 'https://outside.example', pathname: '/save/extension' }, sessionStorage: storage, window: { dispatchEvent() {} }, Event: class {} });
 vm.runInContext(source, runtime);
 assert.equal(vm.runInContext(`approveCapture('${flow}', 'https://example.com/page', 'https://www.sor7ed.com')`, runtime), false);
 runtime.location.origin = 'https://www.sor7ed.com';
@@ -130,6 +131,8 @@ assert.equal(opened.length, 2);
 console.log(
   "PASS extension capture, toolbar/context handler, fixed production origin, draft restoration, expiry and stable action identity (browser toolbar UI not exercised)",
 );
+
+}
 
 // Login/reconnect must keep the original save window and sever the child opener.
 const { openWhatsAppWindow } = await import('../web/src/lib/whatsapp-window.ts');

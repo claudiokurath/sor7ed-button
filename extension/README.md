@@ -40,3 +40,9 @@ description. The archive contains `manifest.json` directly at its root.
 The yellow badge uses #FFBA2E with a black scribble and transparent corners.
 Small PNG sizes use optical stroke adjustments to retain legibility. The
 original standalone bold logo remains in extension/brand/scribble-bold.svg.
+
+## Firefox
+
+Build a separate Firefox desktop package with `npm run extension:package:firefox`.
+See [FIREFOX.md](FIREFOX.md) for requirements, privacy disclosures, temporary
+installation and Mozilla signing/publication.

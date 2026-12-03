@@ -21,10 +21,11 @@
     "db:migrate": "npm run db:migrate --workspace=core",
     "db:studio": "npm run db:studio --workspace=core",
     "test:lean": "node scripts/verify-lean-mode.mjs",
-    "test:extension": "node --import tsx scripts/verify-extension.mjs",
+    "test:extension": "node --import tsx scripts/verify-extension.mjs && python3 scripts/verify-extension-packages.py",
     "test:widget": "node --import tsx scripts/verify-widget-navigation.mjs",
     "extension:package": "python3 scripts/package-extension.py",
-    "pretest:lean": "npm run build --workspace=api"
+    "pretest:lean": "npm run build --workspace=api",
+    "extension:package:firefox": "python3 scripts/package-extension.py --browser firefox"
   },
   "engines": {
     "node": ">=20"
