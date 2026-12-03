@@ -151,11 +151,16 @@ Authorized redirect URI: `{API_BASE_URL}/api/auth/google/callback`
 <script
   src="https://sor7ed.com/widget.js"
   data-api-key="PARTNER_KEY"
-  data-label="Save to WhatsApp"
-  data-color="#25D366"
+  data-style="pill"
+  data-label="Save it"
+  data-sub="to WhatsApp"
+  data-color="#FFBA2E"
   async
 ></script>
 ```
+
+Publishers can build their own version (style, size, corners, colours, words) at `/button/make`
+or in their dashboard. All options: [docs/button-styles.md](docs/button-styles.md).
 
 Optional: place buttons with `<div data-sor7ed data-title="…" data-url="…"></div>`.
 

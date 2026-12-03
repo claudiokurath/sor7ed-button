@@ -9,7 +9,7 @@ function fixture(options = {}) {
   const { mobile = false, blocked = false } = options;
   const crypto = Object.hasOwn(options, "crypto") ? options.crypto : webcrypto;
   class Element {
-    children = []; attrs = {}; listeners = {}; style = { setProperty() {} }; textContent = "";
+    children = []; attrs = {}; listeners = {}; style = { setProperty(k, v) { this[k] = v; } }; textContent = "";
     appendChild(el) { this.children.push(el); return el; }
     setAttribute(k, v) { this.attrs[k] = v; }
     getAttribute(k) { return this.attrs[k] ?? null; }
@@ -21,6 +21,7 @@ function fixture(options = {}) {
   const second = new Element(); const reports = [];
   const script = new Element(); script.src = "https://www.sor7ed.com/widget.js"; script.nonce = "fixture-nonce"; script.attrs["data-api-key"] = "public-partner-key";
   if(options.label)script.attrs["data-label"]=options.label;
+  Object.assign(script.attrs, options.attrs || {});
   const intervals = new Map(), timeouts = new Map(), events = new Map(); let id = 0;
   const assigned = [], opened = [];
   const popup = { closed: false, focus() {} };
@@ -76,3 +77,18 @@ assert.equal(observed.root.querySelector('[data-s7-lead]').textContent,'Keep in 
 const variant=fixture({label:'Keep'});assert.equal(variant.root.querySelector('[data-s7-lead]').textContent,'Keep');
 const blockedReport=fixture({blocked:true});blockedReport.click();assert.ok(blockedReport.reports.some(e=>e.event==='popup_blocked_fallback'));
 console.log('PASS impression deduplication, private-URL stripping, joined flow events and data-label copy variant');
+
+const pill=fixture();
+assert.equal(pill.root.getAttribute('data-style'),'pill');
+assert.equal(pill.root.querySelector('[data-s7-trail]').textContent,'','pill has no prompt unless data-sub is set');
+const mark=fixture({attrs:{'data-style':'mark'}});
+assert.equal(mark.root.querySelector('[data-s7-trail]').textContent,'tap the mark');
+const custom=fixture({attrs:{'data-style':'outline','data-size':'lg','data-shape':'square','data-color':'#25D366','data-bg':'rgb(10, 10, 10)','data-text':'white','data-sub':'to WhatsApp'}});
+assert.equal(custom.root.getAttribute('data-style'),'outline');
+assert.equal(custom.root.style['--s7-accent'],'#25D366'); assert.equal(custom.root.style['--s7-h'],'68px');
+assert.equal(custom.root.style['--s7-radius'],'15px'); assert.equal(custom.root.style['--s7-bg'],'rgb(10, 10, 10)');
+assert.equal(custom.root.querySelector('[data-s7-trail]').textContent,'to WhatsApp');
+const hostile=fixture({attrs:{'data-style':'<b>','data-size':'xxl','data-color':'red;background:url(https://x.test)','data-bg':'url(x)'}});
+assert.equal(hostile.root.getAttribute('data-style'),'pill'); assert.equal(hostile.root.style['--s7-h'],'56px');
+assert.equal(hostile.root.style['--s7-accent'],'#FFBA2E'); assert.equal(hostile.root.style['--s7-bg'],undefined);
+console.log('PASS publisher styles: pill default, mark prompt, custom size/shape/colours/sub-line, unsafe values ignored');
