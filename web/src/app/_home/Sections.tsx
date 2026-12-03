@@ -159,23 +159,22 @@
     );
   }
 
+  /** Homepage footer: legal and secondary links; publisher content kept out of the consumer path. */
   export function Footer() {
     return (
       <footer className="s7-footer">
         <div className="s7-wrap s7-footer-inner">
           <p>© {new Date().getFullYear()} SORTED LIMITED</p>
           <nav aria-label="Footer" className="s7-footerlinks">
+            <a href="https://www.planetsorted.com" rel="noopener">PLANET SOR7ED ↗</a>
             <a href="/links">SOR7ED Links</a>
+            <a href="/account">My saved</a>
             <a href="/about">About and vision</a>
-            <a href="#demo">Try the demo</a>
-            <a href="#for-websites">For website owners</a>
-            <a href="/account">Your account</a>
             <a href="/privacy-policy">Privacy policy</a>
             <a href="/button-terms">Button terms</a>
-            <a href="https://www.planetsorted.com" rel="noopener">PLANET SOR7ED: neurodivergent support and content ↗</a>
           </nav>
+          <p className="s7-footer-publisher">Run a website? <a href="/button/make">Add the SOR7ED Button →</a></p>
         </div>
       </footer>
     );
   }
-

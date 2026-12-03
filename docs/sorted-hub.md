@@ -37,3 +37,41 @@ The hub includes a manually browsed, mobile-swipeable carousel of the three
 existing public campaign reflections (Hidden Strength featured, Brain Type and
 Self-Perception Gap). Live-text web editions of the three supplied individual yellow posters (excluding the combined all-three poster, QR blocks and Scan me copy) link directly to Planet
 Sorted. No automatic monthly selection or Notion publication override is claimed.
+
+## 3 December 2026 — Stage 1: hub-first homepage
+
+Approved order: mission hero → three entrances → how it connects → values →
+optional reflections → compact footer. This is a website-only change in `web/`;
+no repository, database, authentication, delivery, domain or deployment
+configuration changed. The monorepo migration is a separate, later approval.
+
+- **Hero:** “Worry less. Live more.” eyebrow; “Practical support for brains that
+  work differently.” No product names.
+- **Three entrances:** Find help → Planet SOR7ED (public reading, no account);
+  Keep something useful → `/links` (SOR7ED Links for desktop Chrome or the
+  button on supported websites; account and connected WhatsApp required);
+  Return to my resources → `/account` (saved links and supported resources
+  only — no saved interactive results or progress tracking is claimed).
+- **How it connects:** find a guide → request its supported resource through
+  SOR7ED → revisit it in WhatsApp or My saved. The note states that signing in
+  does not confirm delivery. The LIBRARY WhatsApp command is not advertised
+  because it has not been verified.
+- **Navigation:** primary Find help ↗ / Keep a link / My saved; secondary About
+  SOR7ED / For websites (`/button/make`). “My saved” is the single member entry,
+  because `/account` sends signed-out visitors to `/signin`; the separate Account
+  and Member sign-in links were removed. `/links` keeps its page-local How it
+  works and Try the demo links.
+- **Reflections** are labelled optional and “never a gate”.
+- **Publisher content** is limited to one footer line (“Run a website? Add the
+  SOR7ED Button”). The member-perks and company sections were removed from the
+  homepage; `/about` still carries the company story. Broken footer anchors
+  (`#demo`, `#for-websites`) that did not exist on the homepage were removed.
+
+### Verified availability vs functionality (3 December 2026)
+
+Read-only HTTP checks returned 200 for www.sor7ed.com, `/links`, `/signin`,
+`/widget.js`, api.sor7ed.com/health (`database: ok`, `redis: disabled`, the lean
+signature), www.planetsorted.com and the SOR7ED Links Chrome Web Store listing.
+These confirm **availability only**. Sign-in, WhatsApp connection, saving,
+resource requests and delivery were not exercised end to end, and nothing on
+the homepage should be read as evidence that they work.

@@ -3,7 +3,12 @@
 import { useRef } from "react";
 import { BrandLogo } from "../_brand/BrandLogo";
 
-/** Shared centred wordmark and icon-only burger layout with Planet SOR7ED. */
+/**
+ * Shared centred wordmark and icon-only burger layout with Planet SOR7ED.
+ * Three primary entrances (find help, keep a link, my saved), then secondary
+ * links. "My saved" is the single member entry: /account sends signed-out
+ * visitors to /signin, so no separate sign-in or account link is needed.
+ */
 export default function HomeNav({ linksPage = false }: { linksPage?: boolean }) {
   const menuRef = useRef<HTMLDetailsElement>(null);
   const closeMenu = () => menuRef.current?.removeAttribute("open");
@@ -20,16 +25,15 @@ export default function HomeNav({ linksPage = false }: { linksPage?: boolean }) 
         <nav aria-label="Primary navigation" className="s7-menu-links" onClick={event => {
           if ((event.target as HTMLElement).closest("a")) closeMenu();
         }}>
-          <a href="/#choose">SOR7ED hub</a>
-          <a href="/links">SOR7ED Links</a>
-          <a href="/about">About SOR7ED</a>
-          <a href="/about#vision">Our vision</a>
-          <a href={linksPage ? "#how-it-works" : "#values"}>{linksPage ? "How it works" : "What we stand for"}</a>
-          <a href="/demo">For websites</a>
-          <a href={linksPage ? "#demo" : "/links#demo"}>Try the demo</a>
-          <a href="/account">Your SOR7ED account</a>
-          <a href="/signin">Member sign-in</a>
-          <a href="https://www.planetsorted.com" rel="noopener">PLANET SOR7ED ↗</a>
+          <a href="https://www.planetsorted.com" rel="noopener">Find help <span aria-hidden="true">↗</span></a>
+          <a href="/links">Keep a link</a>
+          <a href="/account">My saved</a>
+          {linksPage ? <>
+            <a className="s7-menu-secondary" href="#how-it-works">How it works</a>
+            <a href="#demo">Try the demo</a>
+          </> : null}
+          <a className={linksPage ? undefined : "s7-menu-secondary"} href="/about">About SOR7ED</a>
+          <a href="/button/make">For websites</a>
         </nav>
       </details>
     </header>
