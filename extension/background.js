@@ -1,8 +1,10 @@
 // Production destination is fixed; there is no externally_connectable handler,
 // injection on every page, all-sites host permission or session token.
 const SAVE_ORIGIN = "https://www.sor7ed.com";
+// Firefox exposes promise-based APIs through browser; Chrome uses chrome.
+const extensionApi = typeof browser !== "undefined" ? browser : chrome;
 const saveWindows = new Map();
-chrome.tabs.onUpdated.addListener((tabId, change) => {
+extensionApi.tabs.onUpdated.addListener((tabId, change) => {
   const save = saveWindows.get(tabId);
   if (!save || !change.url) return;
   try {
@@ -10,10 +12,10 @@ chrome.tabs.onUpdated.addListener((tabId, change) => {
     if (url.origin !== SAVE_ORIGIN || url.pathname !== '/save/extension' ||
         url.searchParams.get('flow') !== save.flowId || url.searchParams.get('delivery') !== 'accepted') return;
     saveWindows.delete(tabId);
-    void chrome.windows.remove(save.windowId).catch(() => {});
+    void extensionApi.windows.remove(save.windowId).catch(() => {});
   } catch { /* Ignore unrelated navigation. */ }
 });
-chrome.tabs.onRemoved.addListener(tabId => saveWindows.delete(tabId));
+extensionApi.tabs.onRemoved.addListener(tabId => saveWindows.delete(tabId));
 function allowed(raw) {
   try {
     const u = new URL(raw);
@@ -64,7 +66,7 @@ export async function saveTab(tab, linkUrl) {
   };
   if (!linkUrl && tab.id) {
     try {
-      const [result] = await chrome.scripting.executeScript({
+      const [result] = await extensionApi.scripting.executeScript({
         target: { tabId: tab.id },
         func: capturePage,
       });
@@ -76,7 +78,7 @@ export async function saveTab(tab, linkUrl) {
   const flowId = crypto.randomUUID();
   // A page capture never enters the query string or a server-side redirect.
   const url = `${SAVE_ORIGIN}/save/extension#${encodeURIComponent(JSON.stringify({ ...page, flowId }))}`;
-  const popup = await chrome.windows.create({ url, type: "popup", width: 420, height: 560 });
+  const popup = await extensionApi.windows.create({ url, type: "popup", width: 420, height: 560 });
   const targetId = popup?.tabs?.[0]?.id;
   if (!targetId) return;
   saveWindows.set(targetId, { flowId, windowId: popup.id });
@@ -84,7 +86,7 @@ export async function saveTab(tab, linkUrl) {
   // authorize a capture based on a query/hash flag supplied by an arbitrary page.
   for (let attempt = 0; attempt < 30; attempt++) {
     try {
-      const [result] = await chrome.scripting.executeScript({
+      const [result] = await extensionApi.scripting.executeScript({
         target: { tabId: targetId }, func: approveCapture, args: [flowId, page.url, SAVE_ORIGIN],
       });
       if (result?.result === true) return;
@@ -92,21 +94,21 @@ export async function saveTab(tab, linkUrl) {
     await new Promise(resolve => setTimeout(resolve, 250));
   }
 }
-chrome.runtime.onInstalled.addListener(() => {
-  chrome.contextMenus.create({
+extensionApi.runtime.onInstalled.addListener(() => {
+  extensionApi.contextMenus.create({
     id: "sorted-save",
     title: "Keep with SOR7ED Links",
     contexts: ["page", "link"],
   });
 });
-chrome.action.onClicked.addListener((tab) => {
+extensionApi.action.onClicked.addListener((tab) => {
   void saveTab(tab).catch(() => {
-    void chrome.action.setBadgeText({ text: "!" });
+    void extensionApi.action.setBadgeText({ text: "!" });
   });
 });
-chrome.contextMenus.onClicked.addListener((info, tab) => {
+extensionApi.contextMenus.onClicked.addListener((info, tab) => {
   if (info.menuItemId === "sorted-save" && tab)
     void saveTab(tab, info.linkUrl).catch(() => {
-      void chrome.action.setBadgeText({ text: "!" });
+      void extensionApi.action.setBadgeText({ text: "!" });
     });
 });

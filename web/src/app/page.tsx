@@ -60,6 +60,15 @@ const entrances = [
   external: false,
   note: "You will be asked to sign in first if you are not already.",
  },
+ {
+  id: "household",
+  label: "Share the load",
+  title: "SOR7ED Household",
+  body: "Make household responsibilities visible and find a fairer balance between two people.",
+  href: "/household",
+  action: "Balance the invisible work",
+  external: false,
+ },
 ] as const;
 
 const connectSteps = [
@@ -94,7 +103,7 @@ export default function HomePage() {
           </section>
 
           <section id="choose" className="s7-wrap s7-hub" aria-labelledby="hub-heading">
-            <p className="s7-eyebrow">Three ways in</p>
+            <p className="s7-eyebrow">The SOR7ED hub</p>
             <h2 className="s7-h2" id="hub-heading">What would help today?</h2>
             <div className="s7-hub-grid">
               {entrances.map(entrance => (
