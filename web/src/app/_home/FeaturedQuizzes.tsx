@@ -18,9 +18,9 @@ export default function FeaturedQuizzes() {
   }
   return (
     <section className="s7-wrap s7-quiz-section" aria-labelledby="featured-quizzes-heading">
-      <p className="s7-eyebrow">A little curiosity. No pressure.</p>
+      <p className="s7-eyebrow">Optional · A little curiosity, no pressure</p>
       <div className="s7-quiz-heading">
-        <h2 className="s7-h2" id="featured-quizzes-heading">Find your starting point.</h2>
+        <h2 className="s7-h2" id="featured-quizzes-heading">Want a starting point?</h2>
         <div className="s7-quiz-controls" aria-label="Browse quizzes">
           <button type="button" onClick={() => move(-1)} aria-label="Previous quiz" aria-controls="featured-quiz-previews">←</button>
           <button type="button" onClick={() => move(1)} aria-label="Next quiz" aria-controls="featured-quiz-previews">→</button>
@@ -38,7 +38,7 @@ export default function FeaturedQuizzes() {
           </div>
         </a>)}
       </div>
-      <p className="s7-quiz-detail">Reflections to explore, not diagnostic tests. Go at your own pace.</p>
+      <p className="s7-quiz-detail">Optional reflections on Planet SOR7ED — never a gate. Guides and tool explanations are open without them. Not diagnostic tests.</p>
       <a className="s7-demo-link" href="https://www.planetsorted.com/quizzes-and-tools">All quizzes and tools <span aria-hidden="true">↗</span></a>
     </section>
   );
