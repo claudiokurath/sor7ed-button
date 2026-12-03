@@ -10,6 +10,7 @@ source=(root/'extension'/'background.js').read_text()
 manifest=json.loads((root/'extension'/'manifest.json').read_text())
 name='send-to-sorted-extension.zip'
 if args.browser == 'firefox':
+    manifest['description']='Keep articles, videos and useful pages in WhatsApp. Live your life the SOR7ED way.'
     manifest['background']={'scripts':['background.js'], 'type':'module'}
     manifest['browser_specific_settings']={'gecko':{
         'id':'sor7ed-links@sor7ed.com',
