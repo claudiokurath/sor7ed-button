@@ -1,6 +1,7 @@
 # Agent notes — SORTED
 
 ## Product boundary
+Owner decision, 28 November 2026: keep the button's existing member database as the account authority. Move legacy website member records into it; Planet Sorted remains a separate public project with no signup. One SOR7ED account includes the button, extension and app. Notion is its CRM projection. Do not migrate the button database to Supabase or merge the repositories. See `docs/member-database-consolidation.md` for transfer and verification.
 Sorted's main hub is sor7ed.com: central member account, Button and SOR7ED Links extension. PlanetSorted remains a separate public tools/guidebooks website, with no separate member sign-in.
 Do not copy secrets from planetsorted. Do not merge into that monorepo without an explicit decision.
 
@@ -31,3 +32,6 @@ If secrets appear in a zip or chat, treat as compromised and rotate.
 See **LEAN_DEPLOY.md** for the current lean launch (Vercel API + web, Neon, no worker/Redis/R2). **DEPLOY.md** documents the optional full stack. Quick map: web → Vercel; api+worker → Fly (`fly.api.toml` / `fly.worker.toml`); Postgres → Neon + pgvector; Redis → Upstash.
 When web/api are on sibling subdomains, `COOKIE_DOMAIN=.sor7ed.com` must be set on the API.
 Production uploads require shared R2 storage for api and worker. Local-disk uploads are development-only; do not add Fly upload volumes.
+
+## Mobile
+`mobile/` is a standalone Expo package with its own lockfile, outside the root npm workspaces. Replit is not required. The Account tab displays the existing hosted account using its browser session and WhatsApp sign-in; it must not introduce a second user database or extract session cookies into JavaScript. Original local links remain separate under On device and must not be silently uploaded or deleted. Run mobile typecheck, tests, SDK compatibility and all-platform JS export from `mobile/`. See `mobile/README.md` for Expo/EAS setup and physical-device checks. Android incoming shares and the iOS Share Extension use `expo-share-intent` and require a new native build. An explicit OS share may approve only its matching first-party capture; retain the same flow identity on WhatsApp return and never authorize delivery from an arbitrary deep-link flag.
