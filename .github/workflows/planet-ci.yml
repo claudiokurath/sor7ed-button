@@ -1,0 +1,40 @@
+name: Planet Sorted CI
+
+# Planet Sorted (planet/) is its own app with its own npm install.
+# Only runs when planet/ changes. Same checks as the old planetsorted repo.
+on:
+  pull_request:
+    paths: ['planet/**', '.github/workflows/planet-ci.yml']
+  push:
+    branches: [main]
+    paths: ['planet/**', '.github/workflows/planet-ci.yml']
+
+concurrency:
+  group: planet-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Typecheck, test, lint (planet)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: planet
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: planet/package-lock.json
+      - run: npm ci
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Test
+        run: npm test
+      - name: Lint
+        run: npm run lint

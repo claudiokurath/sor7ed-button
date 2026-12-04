@@ -1,9 +1,9 @@
 # Agent notes — SORTED
 
 ## Product boundary
-Owner decision, 28 November 2026: keep the button's existing member database as the account authority. Move legacy website member records into it; Planet Sorted remains a separate public project with no signup. One SOR7ED account includes the button, extension and app. Notion is its CRM projection. Do not migrate the button database to Supabase or merge the repositories. See `docs/member-database-consolidation.md` for transfer and verification.
+Owner decision, 28 November 2026: keep the button's existing member database as the account authority. Move legacy website member records into it; Planet Sorted remains a separate public project with no signup. One SOR7ED account includes the button, extension and app. Notion is its CRM projection. Do not migrate the button database to Supabase. See `docs/member-database-consolidation.md` for transfer and verification.
 Sorted's main hub is sor7ed.com: central member account, Button and SOR7ED Links extension. PlanetSorted remains a separate public tools/guidebooks website, with no separate member sign-in.
-Do not copy secrets from planetsorted. Do not merge into that monorepo without an explicit decision.
+Owner decision, 4 December 2026: one repository. Planet Sorted's code now lives in `planet/` (imported with full history). Deployments, domains, databases and auth stay separate. `planet/AGENTS.md` holds Planet Sorted's own rules and applies to everything under `planet/`. See `docs/monorepo.md`.
 
 ## Brand
 Use **SOR7ED** in visible product names, controls, taglines and brand references. Display headings in capitals using Anton. Use black backgrounds, #141414 charcoal panels, white/light-grey text and #FFBA2E yellow accents. Leave ordinary uses of “sorted” in prose and registered legal names unchanged. Technical identifiers (repo name, package scopes, cookie names, domain `sor7ed.com`, Meta template names) remain unchanged.
@@ -11,6 +11,7 @@ Use **SOR7ED** in visible product names, controls, taglines and brand references
 The extension's customer-facing name is **SOR7ED Links**, pronounced **Sorted Links**. Its /links page and store package use the stylized spelling; the normal spelling may remain as a search alias in store copy. The hub uses SOR7ED in visible prose and the original SOR7ED logo. See docs/sorted-hub.md for the current public/member boundary.
 
 ## Layout
+- `planet/` Planet Sorted website (planetsorted.com) — its own Next.js app, npm install and Vercel project; NOT an npm workspace of this root
 - `api/` Fastify — public REST + Meta webhook
 - `web/` Next.js — partner dashboard, /save popup, /s/[shortId] OG cards, widget.js
 - `worker/` BullMQ consumers
