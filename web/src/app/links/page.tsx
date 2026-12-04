@@ -63,6 +63,19 @@ export default function LinksPage() {
           </p>
         </section>
 
+        <section className={styles.explainer} aria-labelledby="links-video-heading">
+          <p className={styles.eyebrow}>See it in action</p>
+          <h2 id="links-video-heading">HOW SOR7ED LINKS WORKS</h2>
+          <video controls muted playsInline preload="none" width={1920} height={1080}
+            poster="/media/sor7ed-links-explainer-poster.jpg"
+            aria-label="How SOR7ED Links saves useful links to WhatsApp"
+            aria-describedby="links-video-note">
+            <source src="/media/sor7ed-links-explainer.mp4" type="video/mp4" />
+            <a href="/media/sor7ed-links-explainer.mp4">Watch the SOR7ED Links explainer</a>
+          </video>
+          <p id="links-video-note">28 seconds. Play when you’re ready. Sound optional.</p>
+        </section>
+
         <section id="how-it-works" className={styles.stepsSection} aria-labelledby="how-heading">
           <div className={styles.inner}>
             <p className={styles.eyebrow}>

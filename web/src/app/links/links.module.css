@@ -207,3 +207,21 @@
   .primary { transition:none; }
   .primary:hover { transform:none; }
 }
+
+.explainer {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+  text-align: center;
+}
+.explainer video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #141414;
+  border: 1px solid #333;
+  border-radius: 12px;
+}
+.explainer video:focus-visible { outline: 3px solid var(--yellow); outline-offset: 5px; }
+.explainer > p:last-child { color: #b5b5b5; font-size: 1rem; margin-top: 16px; }
