@@ -4,8 +4,9 @@ See it. Send it. Sorted.
 
 **Partner Save-to-WhatsApp product.** Site owners embed one script; visitors save any page into their personal WhatsApp library.
 
-> Standalone product. **Not** the [planetsorted.com](https://planetsorted.com) Lab site  
-> (`claudiokurath/planetsorted`). Different auth, database, and domain (`sor7ed.com`).
+> **One repository, two websites.** This root is the SOR7ED hub, Button, API and extension (`sor7ed.com`).
+> [`planet/`](./planet) is Planet Sorted (`planetsorted.com`), imported with full history on 4 Dec 2026.
+> Each keeps its own deployment, database and domain. See [docs/monorepo.md](./docs/monorepo.md).
 
 **Current launch path:** lean mode (Vercel + Neon, no worker/Redis/R2). See [LEAN_DEPLOY.md](./LEAN_DEPLOY.md) and the prioritized next steps in [ROADMAP.md](./ROADMAP.md).
 

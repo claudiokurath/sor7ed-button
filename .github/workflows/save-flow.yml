@@ -2,8 +2,10 @@ name: Save flow checks
 
 on:
   pull_request:
+    paths-ignore: ['planet/**', '.github/workflows/planet-ci.yml']
   push:
     branches: [main]
+    paths-ignore: ['planet/**', '.github/workflows/planet-ci.yml']
 
 permissions:
   contents: read

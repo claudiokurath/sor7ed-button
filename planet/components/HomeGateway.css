@@ -1,0 +1,38 @@
+/* A centered introduction with a direct entry to the Brain Type reflection. */
+/* Leave a full entrance screen, with the footer reachable by scrolling on tall displays. */
+.sorted-home-entry { min-height:100svh; }
+.sorted-home-entry { --entry-accent:var(--sor7ed-gold); width:100%; max-width:1440px; margin:auto; padding:clamp(24px,3vw,56px) clamp(20px,5vw,64px) 32px; background:#000; color:#fff; font-family:var(--font-jost),system-ui,sans-serif; text-align:center; }
+.sorted-home-entry__hero { display:grid; grid-template-columns:minmax(0,1fr); gap:20px; }
+.sorted-home-entry h1 { margin:0; font:400 clamp(3rem,5vw,6.5rem)/1.08 var(--font-anton),'Arial Narrow',sans-serif; text-transform:uppercase; letter-spacing:0; }
+.sorted-home-entry h1 > span { display:block; }
+.sorted-home-entry h1 em { color:var(--entry-accent); font:inherit; }
+.sorted-home-entry__intro { max-width:52ch; margin:24px auto 0; color:#d4d4d4; font-size:clamp(1.125rem,1.4vw,1.5rem); line-height:1.55; text-wrap:pretty; }
+.sorted-home-entry__scribble { width:192px; aspect-ratio:1; justify-self:center; overflow:hidden; }
+.sorted-home-entry__scribble :is(video,img) { display:block; width:100%; height:100%; object-fit:contain; }
+.sorted-home-entry__start { margin-top:32px; }
+.sorted-home-entry__start-button { display:inline-flex; align-items:center; justify-content:center; gap:24px; max-width:100%; min-height:76px; padding:18px 24px 18px 32px; border:2px solid var(--entry-accent); border-radius:999px; background:var(--entry-accent); color:#000; box-shadow:0 0 0 6px #FFBA2E14; font:400 clamp(1.3rem,2vw,1.75rem)/1.25 var(--font-anton),'Arial Narrow',sans-serif; text-transform:uppercase; text-decoration:none; transition:transform .18s,background .18s; }
+.sorted-home-entry__start-button:hover { background:var(--sor7ed-gold, #FFBA2E); border-color:var(--sor7ed-gold, #FFBA2E); transform:translateY(-2px); }
+.sorted-home-entry__start-arrow { display:flex; align-items:center; justify-content:center; flex:0 0 36px; width:36px; height:36px; border-radius:50%; background:#000; color:var(--entry-accent); }
+.sorted-home-entry__start-arrow svg { transform:rotate(45deg); }
+.sorted-home-entry__start-button:focus-visible { outline:3px solid var(--entry-accent); outline-offset:5px; }
+.sorted-home-entry__start-detail { margin:14px 0 0; color:#d4d4d4; font-size:1rem; }
+.sorted-home-entry__note { margin:20px 0 0; color:#a3a3a3; font-size:13px; line-height:1.5; }
+.sorted-home-entry__bottom { margin-top:24px; color:#aaa; font-size:14px; line-height:1.5; }
+@media(max-width:767px) {
+  .sorted-home-entry { padding-top:24px; }
+  .sorted-home-entry__hero { gap:16px; }
+  .sorted-home-entry__scribble { width:144px; }
+  .sorted-home-entry h1 { font-size:clamp(2.5rem,10.5vw,4.6rem); }
+  .sorted-home-entry h1 em { display:block; }
+  .sorted-home-entry__intro { margin-top:20px; font-size:1.0625rem; }
+  .sorted-home-entry__start { margin-top:24px; }
+  .sorted-home-entry__start-button { min-height:72px; padding:16px 18px 16px 24px; font-size:1.3rem; gap:18px; }
+  .sorted-home-entry__start-detail { font-size:.9375rem; }
+}
+@media(prefers-reduced-motion:reduce) { .sorted-home-entry__start-button { transition:none; }.sorted-home-entry__start-button:hover { transform:none; } }
+@media print {
+  .sorted-home-entry { background:#fff; color:#000; }
+  .sorted-home-entry__scribble { display:none; }
+  .sorted-home-entry__start-button { background:transparent; border-color:#000; }
+  .sorted-home-entry__intro,.sorted-home-entry__note,.sorted-home-entry h1 em,.sorted-home-entry__start-button,.sorted-home-entry__start-detail { color:#000; }
+}

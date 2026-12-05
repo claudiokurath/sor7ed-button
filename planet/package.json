@@ -1,0 +1,40 @@
+{
+  "name": "sor7ed",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "node --experimental-strip-types --test \"lib/**/*.test.js\"",
+    "docker:build": "docker build -t sor7ed:latest .",
+    "docker:run": "docker run -p 3000:3000 --env-file .env.production sor7ed:latest",
+    "prebuild": "node scripts/check-crm-config.mjs && node scripts/check-content-config.mjs"
+  },
+  "dependencies": {
+    "@notionhq/client": "^2.2.14",
+    "@supabase/ssr": "^0.12.4",
+    "@supabase/supabase-js": "^2.110.7",
+    "jose": "6.2.15",
+    "next": "16.4.4",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-markdown": "^10.1.0",
+    "stripe": "^22.3.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.4",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
