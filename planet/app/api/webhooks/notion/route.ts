@@ -30,22 +30,25 @@ export async function POST(req: NextRequest) {
   if (!type.startsWith('page.') || typeof pageId !== 'string' || !/^[a-f0-9-]{32,36}$/i.test(pageId)) {
     return NextResponse.json({ status: 'ignored' })
   }
-  const sources = [
-    { databaseId: process.env.NOTION_BLOG_DB_ID ?? process.env.NOTION_ARTICLES_DB_ID, type: 'Article' as const },
-    { databaseId: process.env.NOTION_TOOLS_DB_ID, type: 'Tool' as const },
-  ]
+  // Tools and guidebooks share the Blog database; "Content Type" decides which.
+  const contentDatabaseId = process.env.NOTION_BLOG_DB_ID ?? process.env.NOTION_ARTICLES_DB_ID
   try {
     const notion = new Client({ auth: process.env.NOTION_SECRET, timeoutMs: 10000, logger: () => {} })
     let parentId: string | undefined
+    let sourceType: 'Article' | 'Tool' = 'Article'
     try {
       const page = await notion.pages.retrieve({ page_id: pageId })
       if ('parent' in page && page.parent.type === 'database_id') parentId = page.parent.database_id
+      const contentType = 'properties' in page ? (page.properties as Record<string, any>)['Content Type']?.select?.name : undefined
+      if (contentType === 'Tool') sourceType = 'Tool'
     } catch (error) {
       // Deleted/moved pages may no longer be retrievable. A full fresh source
       // reconciliation safely withdraws them; never trust the old event values.
       if (!(error && typeof error === 'object' && 'status' in error && error.status === 404)) throw error
     }
-    const source = sources.find(item => item.databaseId && normalId(item.databaseId) === normalId(parentId))
+    const source = contentDatabaseId && normalId(contentDatabaseId) === normalId(parentId)
+      ? { databaseId: contentDatabaseId, type: sourceType }
+      : undefined
     if (parentId && !source) return NextResponse.json({ status: 'ignored' })
     if (!parentId && type !== 'page.deleted' && type !== 'page.moved') return NextResponse.json({ status: 'ignored' })
 

@@ -308,7 +308,7 @@ Grouped by area. **Required in Production** unless marked optional.
 | --- | --- |
 | `NOTION_SECRET` | Integration token (sync) |
 | `NOTION_ARTICLES_DB_ID` | Articles DB |
-| `NOTION_TOOLS_DB_ID` | Tools DB (if used by sync) |
+| `NOTION_TOOLS_DB_ID` | Retired 4 Dec 2026: tools now come from the Blog DB where Content Type = Tool. Safe to remove. |
 | `NOTION_BLOG_DB_ID` | Blog DB (`3b30d6014acc80c9bee6d95709efd209`) |
 | `NOTION_CRM_SECRET` | CRM integration (may equal or differ from `NOTION_SECRET`) |
 | `NOTION_CRM_DB_ID` | CRM database (optional default exists in code/docs) |

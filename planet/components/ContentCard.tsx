@@ -4,6 +4,7 @@ import Link from 'next/link'
 import type { CSSProperties } from 'react'
 import { getCategoryStyle } from '@/lib/categoryStyles'
 import { ToolWhatsAppCta } from '@/components/ToolWhatsAppCta'
+import { ContentCover } from '@/components/ContentCover'
 import './ContentCard.css'
 
 interface ContentCardProps {
@@ -11,10 +12,11 @@ interface ContentCardProps {
   title: string
   summary?: string
   category?: string | null
+  coverImage?: string | null
   layout?: 'card' | 'row' | 'book'
 }
 
-export function ContentCard({ href, title, summary, category, layout = 'card' }: ContentCardProps) {
+export function ContentCard({ href, title, summary, category, coverImage, layout = 'card' }: ContentCardProps) {
   const categoryStyle = getCategoryStyle(category)
   const description = summary?.replace(/<br\s*\/?\s*>/gi, '\n').replace(/<[^>]*>/g, '').replace(/^#{1,6}\s+/gm, '').replace(/\*\*/g, '').replace(/^OVERVIEW\s*/i, '').trim().split(/\n\s*\n/)[0]
   const item = href.match(/^\/(tools|guidebooks)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/)
@@ -23,6 +25,7 @@ export function ContentCard({ href, title, summary, category, layout = 'card' }:
   if (layout === 'book' && item) return (
     <article className="sorted-guide-book" style={{ '--book-accent': categoryStyle?.accent || '#FFBA2E' } as CSSProperties}>
       <Link href={href} aria-label={title} title={title}>
+        <ContentCover src={coverImage} />
         {categoryStyle ? <span className="sorted-guide-book__category">{categoryStyle.label}</span> : null}
         <h3>{title}</h3>
         {description ? <p className="sorted-guide-book__intro">{description}</p> : null}
@@ -44,6 +47,7 @@ export function ContentCard({ href, title, summary, category, layout = 'card' }:
   return (
     <article className="sorted-preview-card">
       <Link href={href} aria-label={title} className="sorted-preview-link">
+        <ContentCover src={coverImage} />
         <div className="sorted-preview-heading-plain">{heading}</div>
         {(categoryStyle || description) ? (
           <div className="sorted-preview-description">

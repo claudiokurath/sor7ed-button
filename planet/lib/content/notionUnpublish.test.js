@@ -10,11 +10,11 @@ const { NextRequest } = require('next/server')
 const pageId='11111111-1111-4111-8111-111111111111'
 const key='isolated-notion-webhook-key'
 
-function fixture({parent='tools-db',missing=false,fail=false}={}) {
+function fixture({parent='blog-db',contentType='Tool',missing=false,fail=false}={}) {
   const state={syncs:0,events:[]}
   class Notion { pages={retrieve:async()=>{
     if(missing)throw {status:404}
-    return {parent:{type:'database_id',database_id:parent}}
+    return {parent:{type:'database_id',database_id:parent},properties:{'Content Type':{type:'select',select:contentType?{name:contentType}:null}}}
   }} }
   const filename=fileURLToPath(new URL('../../app/api/webhooks/notion/route.ts',import.meta.url))
   const compiled=ts.transpileModule(readFileSync(filename,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText
@@ -32,13 +32,17 @@ function fixture({parent='tools-db',missing=false,fail=false}={}) {
     return mod.exports.POST(new NextRequest('https://www.planetsorted.com/api/webhooks/notion',{method:'POST',body,headers:signed?{'x-notion-signature':signature}:{}}))
   }}
 }
-const previous={secret:process.env.NOTION_SIGNING_SECRET,tools:process.env.NOTION_TOOLS_DB_ID}
-process.env.NOTION_SIGNING_SECRET=key;process.env.NOTION_TOOLS_DB_ID='tools-db'
-test.after(()=>{for(const [env,value] of [['NOTION_SIGNING_SECRET',previous.secret],['NOTION_TOOLS_DB_ID',previous.tools]]){if(value===undefined)delete process.env[env];else process.env[env]=value}})
+const previous={secret:process.env.NOTION_SIGNING_SECRET,blog:process.env.NOTION_BLOG_DB_ID}
+process.env.NOTION_SIGNING_SECRET=key;process.env.NOTION_BLOG_DB_ID='blog-db'
+test.after(()=>{for(const [env,value] of [['NOTION_SIGNING_SECRET',previous.secret],['NOTION_BLOG_DB_ID',previous.blog]]){if(value===undefined)delete process.env[env];else process.env[env]=value}})
 
 test('real Notion signature and entity-based event reconcile using the common live publication reader',async()=>{
   const f=fixture();assert.equal((await f.post()).status,200)
   assert.equal(f.state.syncs,1);assert.equal(f.state.events[0].source_type,'Tool')
+})
+test('guidebook pages in the shared Blog database are audited as articles',async()=>{
+  const f=fixture({contentType:'Guidebook'});assert.equal((await f.post()).status,200)
+  assert.equal(f.state.syncs,1);assert.equal(f.state.events[0].source_type,'Article')
 })
 test('unsigned and malformed signed requests cannot alter publication',async()=>{
   const f=fixture();assert.equal((await f.post({signed:false})).status,401)

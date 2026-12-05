@@ -2,9 +2,10 @@ import Link from 'next/link'
 import { publicPageMetadata } from '@/lib/seo'
 import { CollectionCatalog } from '@/components/CollectionCatalog'
 
-export const metadata = publicPageMetadata({title:'Quizzes and tools',description:'Find the Brain Sorter, Hidden Strength, Self-Perception Gap, ADHD Money Reset and currently published SOR7ED tools in one place.',path:'/quizzes-and-tools'})
+export const metadata = publicPageMetadata({title:'Quizzes and tools',description:'Find Procrastination Animal, the Brain Sorter, Hidden Strength, Self-Perception Gap, ADHD Money Reset and currently published SOR7ED tools in one place.',path:'/quizzes-and-tools'})
 
 const reflections = [
+  {href:'/procrastination-animal',title:'Procrastination Animal',description:'Six playful questions, four animals and one small step to try. No sign-in.'},
   {href:'/brain-type',title:'Brain Sorter',description:'Twelve reflection questions about how you work, start and recover.'},
   {href:'/hidden-strength',title:'Hidden Strength',description:'Five short, untimed challenges. Predict, play and notice what works for you.'},
   {href:'/self-perception-gap',title:'Self-Perception Gap',description:'Compare what you expect with what happens across six short rounds.'},

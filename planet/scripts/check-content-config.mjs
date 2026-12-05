@@ -16,7 +16,8 @@ if (!auth) {
       return { status: response.status, code: data.code, data }
     } catch { return { status: 0, code: 'request_failed' } }
   }
-  for (const [name, id] of [['Blog', process.env.NOTION_BLOG_DB_ID || process.env.NOTION_ARTICLES_DB_ID], ['Tools', process.env.NOTION_TOOLS_DB_ID]]) {
+  // Tools and guidebooks share the Blog database (Content Type keeps them apart).
+  for (const [name, id] of [['Blog', process.env.NOTION_BLOG_DB_ID || process.env.NOTION_ARTICLES_DB_ID]]) {
     if (!id) { console.warn(`[Content configuration] ${name}: database ID is missing.`); continue }
     const legacy = await probe(`databases/${encodeURIComponent(id)}/query`, '2022-06-28', { page_size: 1, filter: { property: 'Status', status: { equals: 'Published' } } })
     console.log('[Content configuration]', JSON.stringify({ source: name, legacyQueryStatus: legacy.status, code: legacy.code }))

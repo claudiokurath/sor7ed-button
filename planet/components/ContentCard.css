@@ -12,3 +12,7 @@
 .sorted-preview-action .sb--compact { display:flex; padding:0; }
 @media(prefers-reduced-motion:reduce) { .sorted-preview-card { transition:none; } }
 @media print { .sorted-preview-card { background:#fff; border-color:#bbb; break-inside:avoid; } .sorted-preview-title,.sorted-preview-description p,.sorted-preview-category { color:#000; } }
+
+/* Show the actual CMS artwork without cropping text in portrait/square covers. */
+.sorted-preview-cover { display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:contain; background:#141414; }
+.sorted-guide-book > a:has(.sorted-preview-cover) { aspect-ratio:auto; }

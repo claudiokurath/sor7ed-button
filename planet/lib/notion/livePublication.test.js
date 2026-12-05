@@ -24,20 +24,33 @@ test('live publication coalesces reads, removes unpublished tools after expiry a
  await assert.rejects(live.isContentPublished('one','Tool'),/unavailable/);assert.equal(calls,4)
 })
 
-test('Notion publication reconciliation handles new, republished, edited and removed pages without changing other source types',async t=>{
- const before={secret:process.env.NOTION_SECRET,tools:process.env.NOTION_TOOLS_DB_ID,blogs:process.env.NOTION_BLOG_DB_ID}
- Object.assign(process.env,{NOTION_SECRET:'test',NOTION_TOOLS_DB_ID:'tools',NOTION_BLOG_DB_ID:'blogs'})
- t.after(()=>{for(const[k,v]of Object.entries({NOTION_SECRET:before.secret,NOTION_TOOLS_DB_ID:before.tools,NOTION_BLOG_DB_ID:before.blogs})){if(v===undefined)delete process.env[k];else process.env[k]=v}})
+test('Notion publication reconciliation reads tools and guidebooks from the one Blog database by Content Type',async t=>{
+ const before={secret:process.env.NOTION_SECRET,blogs:process.env.NOTION_BLOG_DB_ID,articles:process.env.NOTION_ARTICLES_DB_ID}
+ Object.assign(process.env,{NOTION_SECRET:'test',NOTION_BLOG_DB_ID:'blogs'})
+ t.after(()=>{for(const[k,v]of Object.entries({NOTION_SECRET:before.secret,NOTION_BLOG_DB_ID:before.blogs,NOTION_ARTICLES_DB_ID:before.articles})){if(v===undefined)delete process.env[k];else process.env[k]=v}})
  const time=new Date().toISOString()
  const rows=new Map([
   ['one',{slug:'one',type:'Tool',status:'Draft',last_synced_at:time,sync_status:'synced'}],
   ['removed',{slug:'removed',type:'Tool',status:'Published',last_synced_at:time}],
-  ['other',{slug:'other',type:'Article',status:'Published',last_synced_at:time,sync_status:'synced'}],
+  ['other',{slug:'other',type:'Article',status:'Published',last_synced_at:'2026-01-01T00:00:00.000Z',sync_status:'synced'}],
  ])
- const page=(slug,title)=>({last_edited_time:time,properties:{Slug:{type:'rich_text',rich_text:[{plain_text:slug}]},Name:{type:'title',title:[{plain_text:title}]},Title:{type:'title',title:[{plain_text:title}]}}})
- let tools=[page('one','Republished'),page('new','New tool')],failInsert=false,failBlogs=false
+ const page=(slug,title,contentType)=>({last_edited_time:time,properties:{Slug:{type:'rich_text',rich_text:[{plain_text:slug}]},Title:{type:'title',title:[{plain_text:title}]},'Content Type':{type:'select',select:contentType?{name:contentType}:null},
+  // Tools use the unified "Gamma"; this guidebook still has only the retired field, proving the fallback.
+  ...(contentType==='Tool'?{Gamma:{type:'url',url:'https://gamma.app/docs/tool'}}:{'Blog Post Gamma':{type:'url',url:'https://gamma.app/docs/guide'}})}})
+ let tools=[page('one','Republished','Tool'),page('new','New tool','Tool')],failInsert=false,failArticles=false
+ const articles=()=>[page('other','Article','Guidebook')]
+ const quizzes=[page('quiz','A quiz','Quiz')]
  const queried=[]
- class Notion{databases={query:async q=>{queried.push(q.database_id);if(failBlogs&&q.database_id==='blogs')throw Error('Blog access denied');return {results:q.database_id==='tools'?tools:[page('other','Article')],has_more:false}}}}
+ const wantsTools=f=>JSON.stringify(f).includes('"equals":"Tool"')
+ class Notion{databases={query:async q=>{
+  assert.equal(q.database_id,'blogs')
+  const kind=wantsTools(q.filter)?'Tool':'Article';queried.push(kind)
+  if(failArticles&&kind==='Article')throw Error('Blog access denied')
+  // Simulate Notion's Content Type filter over the shared database.
+  const all=[...tools,...articles(),...quizzes]
+  const match=p=>{const ct=p.properties['Content Type'].select?.name;return kind==='Tool'?ct==='Tool':ct!=='Tool'&&ct!=='Quiz'}
+  return {results:all.filter(match),has_more:false}
+ }}}
  const db={from:()=>{
   let filters=[],update=null
   const q={select:()=>q,eq:(k,v)=>{filters.push(row=>row[k]===v);return q},in:(k,v)=>{filters.push(row=>v.includes(row[k]));return q},
@@ -48,16 +61,19 @@ test('Notion publication reconciliation handles new, republished, edited and rem
   };return q
  }}
  const sync=load('./contentSync.ts',{'@notionhq/client':{Client:Notion},'@supabase/supabase-js':{createClient:()=>db},'@/lib/content/coverStorage':{},'@/lib/content/notionProperties':{getNotionProperty:(p,n)=>p[n]}})
- const first=await sync.syncPublishedContent();assert.deepEqual(first.tools,['one','new']);assert.equal(rows.get('one').status,'Published');assert.equal(rows.get('new').status,'Published');assert.equal(rows.get('removed').status,'Draft');assert.equal(rows.get('other').status,'Published')
- tools=[page('new','New tool')];await sync.syncPublishedContent();assert.equal(rows.get('one').status,'Draft')
- failBlogs=true;queried.length=0
- const isolated=await sync.syncPublishedContent('Tool');assert.deepEqual(isolated,{tools:['new'],articles:[]});assert.deepEqual(queried,['tools'])
+ const first=await sync.syncPublishedContent()
+ assert.deepEqual(first.tools,['one','new']);assert.deepEqual(first.articles,['other'])
+ assert.equal(rows.get('one').status,'Published');assert.equal(rows.get('one').title,'Republished');assert.equal(rows.get('new').type,'Tool')
+ assert.equal(rows.get('removed').status,'Draft');assert.equal(rows.get('other').status,'Published');assert.equal(rows.has('quiz'),false)
+ assert.equal(rows.get('other').blog_gamma_url,'https://gamma.app/docs/guide');assert.equal(rows.get('one').gamma_url,'https://gamma.app/docs/tool')
+ tools=[page('new','New tool','Tool')];await sync.syncPublishedContent();assert.equal(rows.get('one').status,'Draft')
+ failArticles=true;queried.length=0
+ const isolated=await sync.syncPublishedContent('Tool');assert.deepEqual(isolated,{tools:['new'],articles:[]});assert.deepEqual(queried,['Tool'])
  await assert.rejects(sync.syncPublishedContent('Article'),/Blog access denied/);assert.equal(rows.get('new').status,'Published')
- delete process.env.NOTION_BLOG_DB_ID
- const oldArticles=process.env.NOTION_ARTICLES_DB_ID;delete process.env.NOTION_ARTICLES_DB_ID
- try {assert.deepEqual((await sync.syncPublishedContent('Tool')).tools,['new'])} finally {process.env.NOTION_BLOG_DB_ID='blogs';if(oldArticles!==undefined)process.env.NOTION_ARTICLES_DB_ID=oldArticles}
- failBlogs=false
- tools=[page('brand-new','Brand new')];failInsert=true;await assert.rejects(sync.syncPublishedContent(),/could not be synced/);assert.equal(rows.get('new').status,'Draft')
+ failArticles=false
+ delete process.env.NOTION_BLOG_DB_ID;delete process.env.NOTION_ARTICLES_DB_ID
+ try {await assert.rejects(sync.syncPublishedContent('Tool'),/not configured/)} finally {process.env.NOTION_BLOG_DB_ID='blogs'}
+ tools=[page('brand-new','Brand new','Tool')];failInsert=true;await assert.rejects(sync.syncPublishedContent(),/could not be synced/);assert.equal(rows.get('new').status,'Draft')
 })
 
 test('source-specific publication reads isolate Blog outages without serving stale or cross-type decisions', async t => {

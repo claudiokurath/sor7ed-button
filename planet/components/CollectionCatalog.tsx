@@ -6,7 +6,7 @@ import { createServerClient } from '@/lib/supabase/server'
 import type { Protocol } from '@/lib/types/database'
 
 export type CollectionType = 'Tool' | 'Article'
-export type CatalogItem = Pick<Protocol, 'slug' | 'title' | 'summary' | 'excerpt' | 'category' | 'type' | 'status'>
+export type CatalogItem = Pick<Protocol, 'slug' | 'title' | 'summary' | 'excerpt' | 'category' | 'type' | 'status' | 'cover_image'>
 type CatalogResult = { status: 'ready'; items: CatalogItem[] } | { status: 'error' }
 
 // Match the approved Toolbox presentation order. Content always comes from
@@ -28,7 +28,7 @@ export async function loadCollectionCatalog(type: CollectionType): Promise<Catal
     if (!published.length) return { status: 'ready', items: [] }
     const { data, error } = await createServerClient()
       .from('protocols')
-      .select('slug, title, summary, excerpt, category, type, status')
+      .select('slug, title, summary, excerpt, category, type, status, cover_image')
       .eq('status', 'Published')
       .eq('type', type)
       .in('slug', published)

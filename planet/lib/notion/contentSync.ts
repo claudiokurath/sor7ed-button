@@ -32,37 +32,60 @@ interface SyncSource {
   type: 'Article' | 'Tool'
 }
 
-/** A source-specific read must not depend on another collection's grant. */
+/**
+ * Tools and guidebooks live in ONE Notion database (Blog). The "Content Type"
+ * select keeps them apart: Tool rows become tools, Quiz rows are skipped
+ * (quizzes are coded pages), and every other row — Guidebook or untyped — is
+ * an article. The old separate Tools database (NOTION_TOOLS_DB_ID) is retired.
+ */
+export const CONTENT_TYPE_PROPERTY = 'Content Type'
+
+function contentDatabaseId(): string | undefined {
+  return process.env.NOTION_BLOG_DB_ID ?? process.env.NOTION_ARTICLES_DB_ID
+}
+
 export async function syncPublishedContent(type?: SyncSource['type']): Promise<{ tools: string[]; articles: string[] }> {
-  const articleDatabaseId = process.env.NOTION_BLOG_DB_ID ?? process.env.NOTION_ARTICLES_DB_ID
-  const toolDatabaseId = process.env.NOTION_TOOLS_DB_ID
+  const databaseId = contentDatabaseId()
   if (!process.env.NOTION_SECRET) throw new Error('Notion content is not configured')
+  if (!databaseId) throw new Error('Notion content is not configured')
   if (type === 'Tool') {
-    if (!toolDatabaseId) throw new Error('Notion tools are not configured')
-    const result = await reconcilePublishedContent({ databaseId: toolDatabaseId, type })
+    const result = await reconcilePublishedContent({ databaseId, type })
     return { tools: result.slugs, articles: [] }
   }
   if (type === 'Article') {
-    if (!articleDatabaseId) throw new Error('Notion guidebooks are not configured')
-    const result = await reconcilePublishedContent({ databaseId: articleDatabaseId, type })
+    const result = await reconcilePublishedContent({ databaseId, type })
     return { tools: [], articles: result.slugs }
   }
-  if (!articleDatabaseId || !toolDatabaseId) throw new Error('Notion content is not configured')
   const results = await Promise.all([
-    reconcilePublishedContent({ databaseId: articleDatabaseId, type: 'Article' }),
-    reconcilePublishedContent({ databaseId: toolDatabaseId, type: 'Tool' }),
+    reconcilePublishedContent({ databaseId, type: 'Article' }),
+    reconcilePublishedContent({ databaseId, type: 'Tool' }),
   ])
   return { tools: results[1].slugs, articles: results[0].slugs }
 }
 
-async function queryAllPublishedPages(databaseId: string) {
+/** Notion filter for one content type inside the shared Blog database. */
+export function publishedFilter(type: SyncSource['type']) {
+  const published = { property: 'Status', status: { equals: 'Published' } }
+  if (type === 'Tool') {
+    return { and: [published, { property: CONTENT_TYPE_PROPERTY, select: { equals: 'Tool' } }] }
+  }
+  return {
+    and: [
+      published,
+      { property: CONTENT_TYPE_PROPERTY, select: { does_not_equal: 'Tool' } },
+      { property: CONTENT_TYPE_PROPERTY, select: { does_not_equal: 'Quiz' } },
+    ],
+  }
+}
+
+async function queryAllPublishedPages(databaseId: string, type: SyncSource['type']) {
   const pages: any[] = []
   let startCursor: string | undefined
 
   do {
     const response = await getNotion().databases.query({
       database_id: databaseId,
-      filter: { property: 'Status', status: { equals: 'Published' } },
+      filter: publishedFilter(type) as any,
       start_cursor: startCursor,
       page_size: 100,
     })
@@ -102,7 +125,7 @@ async function unpublishStaleRows(type: SyncSource['type'], publishedSlugs: stri
 // Reconciliation pass: verify all published Notion pages are in DB
 // This runs hourly and catches any webhooks that may have been missed
 async function reconcilePublishedContent(source: SyncSource) {
-  const pages = await queryAllPublishedPages(source.databaseId)
+  const pages = await queryAllPublishedPages(source.databaseId, source.type)
   const publishedSlugs: string[] = []
   const reconciled: string[] = []
   let failures = 0
@@ -160,7 +183,8 @@ async function syncPageFromNotion(page: any, sourceType: 'Article' | 'Tool') {
   const slug = getText(props['Slug']).trim()
   if (!slug) throw new Error('No slug found')
 
-  const coverProperty = sourceType === 'Article' ? props['Cover Image'] : props['Cover Image 1']
+  // Tools now share the Blog schema; the legacy Tools names remain fallbacks.
+  const coverProperty = props['Cover Image'] ?? props['Cover Image 1']
   const coverImage = await getCoverImage(slug, coverProperty)
 
   const sharedRow: Record<string, unknown> = {
@@ -190,20 +214,22 @@ async function syncPageFromNotion(page: any, sourceType: 'Article' | 'Tool') {
         cta: getText(props['CTA']),
         protocol: getText(props['Protocol']),
         gamma_url: getUrl(props['Protocol Gamma']),
-        blog_gamma_url: getUrl(getNotionProperty(props, 'Blog Post Gamma')),
+        // One public "Gamma" property for guidebooks and tools (4 Dec 2026);
+        // "Blog Post Gamma" is read only as a fallback until it is removed.
+        blog_gamma_url: publicGamma(props),
         audio_url: getUrl(props['Deep Dive']),
         read_time: getText(props['Read Time']),
         seo_title: getText(props['SEO Title']),
       }
     : {
         ...sharedRow,
-        title: getText(props['Name']),
-        category: mapCategory(props['Category 1']?.select?.name),
-        cta: props['CTA Text']?.select?.name ?? '',
-        // Tools carry a single "Gamma" property. It holds either a share
-        // link or the whole <iframe> snippet from Gamma's embed dialog —
-        // gammaEmbedUrl normalises both, so store what Notion has verbatim.
-        gamma_url: getUrl(props['Gamma']),
+        title: getText(props['Title']) || getText(props['Name']),
+        category: mapCategory(props['Category']?.select?.name ?? props['Category 1']?.select?.name),
+        cta: getText(props['CTA']) || (props['CTA Text']?.select?.name ?? ''),
+        // "Gamma" holds either a share link or the whole <iframe> snippet from
+        // Gamma's embed dialog — gammaEmbedUrl normalises both, so store what
+        // Notion has verbatim.
+        gamma_url: publicGamma(props),
       }
 
   const { error } = await getSupabase().from('protocols').upsert(row, { onConflict: 'slug' })
@@ -259,6 +285,11 @@ async function syncCoverImage(slug: string, notionUrl: string): Promise<string> 
 function mapCategory(category?: string): string {
   if (!category) return ''
   return LEGACY_CATEGORIES[category] ?? category
+}
+
+/** The public Gamma deck: "Gamma", falling back to the retired "Blog Post Gamma". */
+function publicGamma(props: Record<string, any>): string | null {
+  return getUrl(getNotionProperty(props, 'Gamma')) ?? getUrl(getNotionProperty(props, 'Blog Post Gamma'))
 }
 
 function getUrl(prop: any): string | null {

@@ -97,7 +97,7 @@ export default async function CategoryPage({ params }: Props) {
                       title={tool.title}
                       summary={tool.summary}
                       category={tool.category}
-
+                      coverImage={tool.cover_image}
                     />
                   ))}
                 </div>
@@ -115,7 +115,7 @@ export default async function CategoryPage({ params }: Props) {
                       title={article.title}
                       summary={article.summary}
                       category={article.category}
-
+                      coverImage={article.cover_image}
                     />
                   ))}
                 </div>

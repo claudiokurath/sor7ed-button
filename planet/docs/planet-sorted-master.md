@@ -32,6 +32,12 @@
 
 ## Executive Summary
 
+**5 December 2026 — Notion preview covers:** Tool and guidebook catalogues select and pass the existing synced `cover_image` into compact preview cards. Artwork is contained rather than cropped, lazy-loaded, and omitted if unavailable. The existing Notion cover sync, published-content checks and category grid remain authoritative; no substitute tool artwork is added.
+
+**5 December 2026 — Procrastination Animal:** `/procrastination-animal` is a free, browser-only six-question reflection linked from Quizzes and tools. It retains the owner-supplied Bear, Magpie, Possum and Squirrel copy, one-point answer counts and earliest-selected tie resolution. Black/charcoal, #FFBA2E and uppercase Anton match the site. No login, storage, account creation or message delivery is added.
+
+**4 December 2026 — homepage explainer:** The owner-supplied 28-second Planet Sorted video appears below the existing homepage hero. Native playback controls, a still poster and no autoplay keep playback optional; audio starts muted. The separate button explainer belongs only on sor7ed.com/links.
+
 **28 November 2026 — separate projects, one SOR7ED membership:** Planet Sorted
 is a public website and has no signup or website account. A visitor requesting
 a member tool/protocol signs into the separate SOR7ED account, which includes
