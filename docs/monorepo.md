@@ -17,7 +17,7 @@
 
 `planet/` is **not** an npm workspace of the root. It keeps its own
 `package-lock.json`, `npm ci`, tests and rules (`planet/AGENTS.md`).
-Nothing is merged: not databases, domains, auth or WhatsApp delivery.
+Only the source repository is consolidated. Databases, domains, auth and WhatsApp delivery stay separate.
 
 ## Checks
 
@@ -25,15 +25,30 @@ Nothing is merged: not databases, domains, auth or WhatsApp delivery.
 - `planet-ci.yml` — Planet Sorted typecheck, tests and lint; only runs for `planet/**`.
 - `mobile.yml` — unchanged.
 
+## Verified import snapshot — 5 December 2026
+
+The `planet/` subtree was refreshed from `claudiokurath/planetsorted` main
+at `2efb7040dc884fddebf4c081545ea5f2b3788ad7` (PRs #132–#135).
+It includes the shared Blog/Content Type and Gamma fixes, homepage explainer,
+Procrastination Animal quiz and Notion preview covers. The button's latest
+main, including its Links explainer, is also merged into this PR.
+
+A tree comparison with that source commit has exactly one intentional
+omission: the broken `mix` gitlink. All Planet application files match the
+published source; its complete commit history remains an ancestor.
+This snapshot is not a deployment cutover. Further old-repo edits must be
+imported again before switching its production deployment.
+
 ## Cutover (owner steps, in order)
 
 Until step 3 is done, **`claudiokurath/planetsorted` is still what deploys
 planetsorted.com.** Make Planet Sorted changes in only one place during the
 switch: freeze the old repo once step 1 starts.
 
-1. **Merge open Planet Sorted work first.** planetsorted PR #132 (tools from
-   Blog by Content Type) is open in the old repo. Either merge it there and
-   re-import (`git fetch` + subtree merge into `planet/`), or re-apply it here.
+1. **Confirm the source snapshot is still current.** PRs #132–#135 are now
+   merged and imported. Before the actual cutover, check for later old-repo
+   commits and import them with a history-preserving subtree merge into
+   `planet/`. Do not replace the subtree with an older copy.
 2. **Copy GitHub secrets** the planet workflows need into this repo's
    Settings → Secrets (names only are listed in `planet/docs/repo-and-deployment.md`).
 3. **Re-point Vercel:** in the Planet Sorted Vercel project, Settings → Git →
