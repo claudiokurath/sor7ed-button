@@ -1,0 +1,64 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# local developer scripts — these talk to production Supabase, Notion and Meta
+# using service-role credentials. Never commit them: this repo is public.
+/scratch/
+
+# local working / output scratch trees — generated report artifacts, one-off
+# scripts. May contain customer data. Never commit: this repo is public.
+/tmp/
+/outputs/
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# Raw design-handoff dumps (Claude Design .jsx exports) dropped into
+# app/(standalone)/. Not wired as routes; un-ignore when building one.
+app/(standalone)/admin-writer/
+app/(standalone)/hyperfocus-timer/
+app/(standalone)/money-reset/
+
+# Local imports of external products (may contain secrets) — never commit
+/_sor7ed_button_import/
+
+/_sor7ed_button_ship/
+
+# Python content-import helper bytecode
+__pycache__/

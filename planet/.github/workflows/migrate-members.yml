@@ -1,0 +1,31 @@
+name: Move legacy members to the SOR7ED button
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Audit or import legacy members without sending messages
+        type: choice
+        options: [audit, import]
+        default: audit
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: sor7ed-legacy-member-transfer
+  cancel-in-progress: false
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Load only the worker at this trusted commit
+        shell: bash
+        run: |
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          mkdir -p scripts
+          curl --fail --silent --show-error --retry 3 \
+            "https://raw.githubusercontent.com/claudiokurath/planetsorted/$GITHUB_SHA/scripts/migrate-members.py" \
+            --output scripts/migrate-members.py
+      - run: python3 scripts/migrate-members.py
+        env:
+          MEMBER_MIGRATION_MODE: ${{ inputs.mode }}
