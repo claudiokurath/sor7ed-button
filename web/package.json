@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@sor7ed/types": "*",
+    "@vercel/analytics": "^2.0.1",
     "next": "^15.0.3",
     "qrcode-generator": "^2.0.4",
     "react": "^18.3.1",
