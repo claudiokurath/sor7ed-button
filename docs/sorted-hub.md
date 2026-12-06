@@ -137,3 +137,9 @@ Use an unzoomed layout below 768px with a single-row shared header: flexible log
 ## 6 December 2026 — supplied navigation cards
 
 The owner's Workshop/Links cards are the homepage navigation, replacing the separate promotional bands. The entire Workshop card links to `/workshop`, and Links to `/links`; neither opens a save or demo flow. Keep the existing `#workshop` and `#links` anchor targets on the cards. Inside Workshop, the supplied Free Tools and Guides cards link to the existing public catalogues, Tools first. Preserve the supplied illustrations and motion, local Anton/Jost fonts, #FFBA2E, keyboard focus, phone layout and reduced-motion fallback. Quizzes remain a separate homepage section.
+
+## 6 December 2026 — consolidated centered homepage
+
+Lead the black hero with “Make life a little easier”, the existing positioning and all three values; remove the duplicate lower About section and keep a quiet About link in the hero. Give the hero the remaining viewport height after the header, allowing content to grow on small screens. Follow with the four quizzes on white (dark text and visible black hover shadows), then Workshop/Links navigation on yellow. Center headings, labels and supporting copy consistently in the hero, quiz cards, hub navigation and Workshop cards. Preserve the restored quiz sizes and all destinations.
+
+Primary navigation is limited to Home, Workshop, Links and My Account across the shared header. Quizzes are discovered on the homepage, Tools/Guides inside Workshop, and the demo inside Links. Keep About secondary rather than expanding the primary menu. The visible account shortcut is labelled My Account.
