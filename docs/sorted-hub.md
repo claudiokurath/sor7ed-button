@@ -90,3 +90,6 @@ Owner removed the entire “What would help today?” homepage section, includin
 its Planet SOR7ED, Links, My saved and Household cards. The hero start link now
 points to `#quizzes`; navigation still provides the individual destinations.
 Current order: hero → explainer on black → quizzes → how it connects → values → footer.
+
+The shared hub/Links header now has a visible top-right **MEMBER LOG IN** link
+to `/account`, which keeps the existing signed-in/account and signed-out/sign-in routing.
