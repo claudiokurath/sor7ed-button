@@ -2,9 +2,9 @@ import Link from 'next/link'
 
 const CONTENT = {
   guidebook: {
-    label: 'Guidebooks', title: 'Guidebooks for everyday life.',
+    label: 'Guides', title: 'Guides for everyday life.',
     description: 'Neurodivergent adults — ADHD, autism, AuDHD, bipolar, dyslexia, RSD — are told they are too much or not enough. This is the SOR7ED guide to your cognitive strengths.',
-    heading: 'What the guidebooks cover',
+    heading: 'What the guides cover',
     features: [
       ['Pattern recognition', 'Understanding why ND brains spot connections neurotypical minds miss — and how to use that as a deliberate cognitive tool.'],
       ['Hyperfocus as strength', 'Protocols for channelling hyperfocus productively, protecting it from interruption, and recovering when it collapses.'],

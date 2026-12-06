@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: '/',
     name: 'PLANET SOR7ED',
     short_name: 'SOR7ED',
-    description: 'Practical tools and guidebooks. One clear next step.',
+    description: 'Practical tools and guides. One clear next step.',
     start_url: '/',
     scope: '/',
     display: 'standalone',
@@ -20,7 +20,7 @@ export default function manifest(): MetadataRoute.Manifest {
     shortcuts: [
       { name: 'Brain type', url: '/brain-type' },
       { name: 'Toolbox', url: '/tools' },
-      { name: 'Guidebooks', url: '/guidebooks' },
+      { name: 'Guides', url: '/guidebooks' },
     ],
   }
 }

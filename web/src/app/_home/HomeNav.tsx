@@ -23,8 +23,9 @@ export default function HomeNav({ linksPage = false, innerPage = false }: { link
         }}>
           <a href="/">SOR7ED hub</a>
           <a href={linksPage || innerPage ? "/#quizzes" : "#quizzes"}>Quizzes</a>
+          <a href="/workshop">SOR7ED Workshop</a>
           <a href="https://www.planetsorted.com/tools" rel="noopener">Tools <span aria-hidden="true">↗</span></a>
-          <a href="https://www.planetsorted.com/guidebooks" rel="noopener">Guidebooks</a>
+          <a href="https://www.planetsorted.com/guidebooks" rel="noopener">Guides</a>
           <a href="/links">Keep a link</a>
           <a href="/account">My saved</a>
           {linksPage ? <>

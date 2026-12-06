@@ -28,7 +28,7 @@ See `docs/consumer-account-extension.md` for account handling and the explicit
 development-only origin override used by local verification.
 
 The Chrome Web Store package name is SOR7ED Links — Save to WhatsApp; its short name is SOR7ED Links. It is pronounced “Sorted Links”. Both spellings appear in the supplied store copy; search matching is controlled by the store, not a manifest alias. The approved toolbar vector
-source is the O from `brand/sor7ed-master.svg`; the icon builder exports its PNGs
+source is `brand/sor7ed-icon-master.svg`; the icon builder exports its PNGs
 at every required toolbar/store size. Re-upload the ZIP under Package to update
 the listing name; editing the listing description does not change that name.
 
