@@ -132,4 +132,4 @@ The Links promotion now uses the real `/widget.js` pill in its existing `data-de
 
 ## 6 December 2026 — phone proportions
 
-Use an unzoomed layout below 768px with a single-row shared header: flexible logo, visible member login and menu button. Keep 44px controls and anchor offsets below the shorter header. Tune phone heading sizes, gutters and section spacing separately from the owner's 80% desktop scale. Quiz cards retain their artwork and animations but use compact content-driven heights and 112px illustrations instead of the tall poster aspect ratio.
+Use an unzoomed layout below 768px with a single-row shared header: flexible logo, visible member login and menu button. Keep 44px controls and anchor offsets below the shorter header. Tune phone heading sizes, gutters and section spacing separately from the owner's 80% desktop scale. Owner follow-up: keep the original portrait quiz cards and full-size artwork. Enlarge all phone hub headings (hero, section titles, quiz questions and values), while retaining the compact header and phone spacing.

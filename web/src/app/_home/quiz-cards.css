@@ -44,12 +44,7 @@
 @media(max-width:600px){.qh-quiz{grid-template-columns:minmax(0,1fr);max-width:420px;margin-inline:auto;gap:28px}.qh-card{min-height:450px}.qh-card .qh-q{font-size:2.2rem}}
 @media(prefers-reduced-motion:reduce){.qh-card:hover,.qh-card:focus-visible,.qh-card.is-on{transform:none}.qh-quiz *{animation:none!important;transition:none!important}}
 
+/* Keep the original portrait cards; give their headings more presence on phones. */
 @media(max-width:767px) {
-  .qh-quiz { padding:8px 0 12px; gap:20px; }
-  .qh-card { aspect-ratio:auto; min-height:0; padding:18px; border-radius:18px; }
-  .qh-card .qh-art { height:112px; min-height:0; flex:none; margin:12px 0; }
-  .qh-art svg { max-height:112px; }
-  .qh-card .qh-q { font-size:clamp(1.5rem,6.7vw,1.875rem); line-height:1.05; }
-  .qh-foot { margin-top:16px; font-size:14px; font-weight:400; line-height:1.4; }
-  .qh-go { width:44px; height:44px; }
+  .qh-card .qh-q { font-size:clamp(2.4rem,10vw,2.75rem); line-height:1.05; }
 }
