@@ -26,6 +26,12 @@ await save('web/src/app/icon.png', await sharp(icon).resize(512).png().toBuffer(
 await save('web/src/app/apple-icon.png', await sharp(icon).resize(180).png().toBuffer());
 await save('planet/app/icon.png', await sharp(icon).resize(512).png().toBuffer());
 await save('planet/app/apple-icon.png', await sharp(icon).resize(180).png().toBuffer());
+for (const size of [180, 192, 512]) {
+  const inset = Math.round(size * .8);
+  const badge = await sharp(icon).resize(inset).png().toBuffer();
+  await save(`planet/public/app-icons/sor7ed-${size}.png`, await sharp({ create: { width: size, height: size, channels: 3, background: '#000' } })
+    .composite([{ input: badge, gravity: 'center' }]).png().toBuffer());
+}
 // ICO container with a PNG entry, supported by modern browsers.
 const favicon = await sharp(icon).resize(32).png().toBuffer();
 const ico = Buffer.alloc(22);
