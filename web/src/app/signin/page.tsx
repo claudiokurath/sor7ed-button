@@ -45,6 +45,9 @@ export default function Signin() {
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  // Signed in, but the account has no name yet: ask before moving on.
+  const [askName, setAskName] = useState(false);
+  const [name, setName] = useState("");
   const started = useRef(false);
   const phone = useIsPhone();
   const secondsLeft = useSecondsLeft(challenge?.expiresAt);
@@ -97,20 +100,80 @@ export default function Signin() {
         }),
       });
       sessionStorage.removeItem(STORE);
-      const next =
-        new URLSearchParams(location.search).get("next") ?? "/account";
-      const target = new URL(next, location.origin);
-      location.assign(
-        target.origin === location.origin &&
-          (["/resource", "/account", "/save", "/save/extension", "/dashboard", "/dashboard/setup"].includes(target.pathname) || /^\/dashboard\/invite\/[a-f0-9]{16}$/.test(target.pathname))
-          ? target.pathname + target.search
-          : "/account",
-      );
+      const account = await request<{ profile: { displayName: string | null } }>(
+        "/api/account",
+      ).catch(() => null);
+      if (account && !account.profile.displayName?.trim()) {
+        setAskName(true);
+        return;
+      }
+      goNext();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not sign in.");
     } finally {
       setBusy(false);
     }
+  }
+  function goNext() {
+    const next =
+      new URLSearchParams(location.search).get("next") ?? "/account";
+    const target = new URL(next, location.origin);
+    location.assign(
+      target.origin === location.origin &&
+        (["/resource", "/account", "/save", "/save/extension", "/dashboard", "/dashboard/setup"].includes(target.pathname) || /^\/dashboard\/invite\/[a-f0-9]{16}$/.test(target.pathname))
+        ? target.pathname + target.search
+        : "/account",
+    );
+  }
+  async function saveName(event: React.FormEvent) {
+    event.preventDefault();
+    const displayName = name.trim();
+    if (!displayName) return;
+    setBusy(true);
+    setError("");
+    try {
+      await request("/api/account/name", {
+        method: "POST",
+        body: JSON.stringify({ displayName }),
+      });
+      goNext();
+    } catch {
+      setError("Could not save your name. Please try again.");
+      setBusy(false);
+    }
+  }
+
+  if (askName) {
+    return (
+      <Shell>
+        <p className={styles.accent}>You’re in.</p>
+        <h1>What should we call you?</h1>
+        <section className={styles.panel}>
+          <form onSubmit={saveName}>
+            <label htmlFor="signin-name">Your first name</label>
+            <input
+              id="signin-name"
+              autoComplete="given-name"
+              autoFocus
+              required
+              maxLength={80}
+              placeholder="First name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+            <button disabled={busy || !name.trim()}>Continue</button>
+          </form>
+          <p className={styles.small}>
+            We use it when we message you. You can change it any time in your account.
+          </p>
+          {error ? (
+            <p className={styles.error} role="alert">
+              {error}
+            </p>
+          ) : null}
+        </section>
+      </Shell>
+    );
   }
 
   let waHref = "";

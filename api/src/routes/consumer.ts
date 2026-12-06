@@ -187,6 +187,28 @@ export async function consumerRoutes(app: FastifyInstance) {
       return { ok: true };
     },
   );
+  // Sign-up asks "What should we call you?" once the number is verified.
+  // Name only: never touches the WhatsApp pause setting.
+  app.post(
+    "/api/account/name",
+    {
+      preHandler: [app.requireAuth, allowedOrigin],
+      config: { rateLimit: rate },
+    },
+    async (req, reply) => {
+      const body = parseBody(
+        z.object({ displayName: z.string().trim().min(1).max(80) }).strict(),
+        req.body,
+        reply,
+      );
+      if (!body) return;
+      await db
+        .update(users)
+        .set({ displayName: body.displayName })
+        .where(eq(users.id, req.userId!));
+      return { ok: true };
+    },
+  );
   app.delete<{ Params: { shortId: string } }>(
     "/api/account/items/:shortId",
     {
