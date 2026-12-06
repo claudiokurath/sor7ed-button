@@ -32,6 +32,9 @@
 
 ## Executive Summary
 
+**6 December 2026 — supplied card previews:** the owner’s `planet-sorted-previews.zip` replaces matching card artwork for 16 guides and 3 tools. The slug allowlist resolves local small previews; unknown/new items and failed local images retain synced Notion covers. Published-content filtering, Notion cover records, canonical URLs and delivery remain unchanged. Full-size originals are retained alongside the small card exports.
+
+
 **6 December 2026 — Workshop:** the public customer-facing label is **Guides** (formerly Guidebooks). Existing `/guidebooks` URLs, Notion collection keys and database values remain unchanged. The SOR7ED Workshop at `https://www.sor7ed.com/workshop` has separate Guides and Tools sections and the Planet explainer video; quizzes remain on the main SOR7ED hub.
 
 

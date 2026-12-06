@@ -6,6 +6,7 @@ import { getCategoryStyle } from '@/lib/categoryStyles'
 import { ToolWhatsAppCta } from '@/components/ToolWhatsAppCta'
 import { ContentCover } from '@/components/ContentCover'
 import './ContentCard.css'
+import { contentPreviewImage } from '@/lib/content/previewImages'
 
 interface ContentCardProps {
   href: string
@@ -20,12 +21,13 @@ export function ContentCard({ href, title, summary, category, coverImage, layout
   const categoryStyle = getCategoryStyle(category)
   const description = summary?.replace(/<br\s*\/?\s*>/gi, '\n').replace(/<[^>]*>/g, '').replace(/^#{1,6}\s+/gm, '').replace(/\*\*/g, '').replace(/^OVERVIEW\s*/i, '').trim().split(/\n\s*\n/)[0]
   const item = href.match(/^\/(tools|guidebooks)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/)
+  const preview = item ? contentPreviewImage(item[2]) : undefined
   const heading = <h3 className="sorted-preview-title font-bebas">{title}</h3>
 
   if (layout === 'book' && item) return (
     <article className="sorted-guide-book" style={{ '--book-accent': categoryStyle?.accent || '#FFBA2E' } as CSSProperties}>
       <Link href={href} aria-label={title} title={title}>
-        <ContentCover src={coverImage} />
+        <ContentCover src={preview || coverImage} fallbackSrc={preview ? coverImage : undefined} />
         {categoryStyle ? <span className="sorted-guide-book__category">{categoryStyle.label}</span> : null}
         <h3>{title}</h3>
         {description ? <p className="sorted-guide-book__intro">{description}</p> : null}
@@ -47,7 +49,7 @@ export function ContentCard({ href, title, summary, category, coverImage, layout
   return (
     <article className="sorted-preview-card">
       <Link href={href} aria-label={title} className="sorted-preview-link">
-        <ContentCover src={coverImage} />
+        <ContentCover src={preview || coverImage} fallbackSrc={preview ? coverImage : undefined} />
         <div className="sorted-preview-heading-plain">{heading}</div>
         {(categoryStyle || description) ? (
           <div className="sorted-preview-description">

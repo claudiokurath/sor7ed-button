@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import WorkshopResources from "./WorkshopResources";
 import HomeNav from "../_home/HomeNav";
 import { Footer } from "../_home/Sections";
 import "../_home/home.css";
@@ -30,18 +31,9 @@ export default function WorkshopPage() {
             <p>28 seconds. Play when you’re ready. Sound optional.</p>
           </div>
         </section>
-        <div className="s7-wrap s7-workshop-resources">
-          <section aria-labelledby="workshop-guides-heading">
-            <h2 className="s7-h2" id="workshop-guides-heading">Guides</h2>
-            <p className="s7-prose">Plain-language manuals with practical ideas you can return to whenever you need them.</p>
-            <a className="s7-btn s7-btn--secondary" href="https://www.planetsorted.com/guidebooks">Browse guides <span aria-hidden="true">↗</span></a>
-          </section>
-          <section aria-labelledby="workshop-tools-heading">
-            <h2 className="s7-h2" id="workshop-tools-heading">Tools</h2>
-            <p className="s7-prose">Practical tools for everyday decisions, money and life admin. Choose what helps, at your own pace.</p>
-            <a className="s7-btn s7-btn--primary" href="https://www.planetsorted.com/tools">Explore tools <span aria-hidden="true">↗</span></a>
-          </section>
-        </div>
+        <section className="s7-section s7-section--yellow" aria-label="Guides and tools">
+          <WorkshopResources />
+        </section>
       </main>
       <Footer />
     </div>
