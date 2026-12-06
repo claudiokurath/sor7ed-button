@@ -71,7 +71,6 @@ export default function HomePage() {
               <h2 className="s7-h2" id="links-heading">SOR7ED Links</h2>
               <p className="s7-lede">Keep useful articles, videos and web pages in your WhatsApp thread. Ready when you want to come back to them.</p>
               <ProductButtonDemo />
-              <a className="s7-product-page-link" href="/links">Visit Links page <span aria-hidden="true">→</span></a>
             </div>
           </section>
 

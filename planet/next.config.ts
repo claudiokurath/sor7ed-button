@@ -44,6 +44,17 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Keep messaging on the existing credentialed WhatsApp gateway.
+  async rewrites() {
+    return {
+      beforeFiles: process.env.VERCEL_ENV === "production" ? [
+        { source: "/api/whatsapp/webhook", destination: "https://planetsorted.vercel.app/api/whatsapp/webhook" },
+        { source: "/api/button/whatsapp", destination: "https://planetsorted.vercel.app/api/button/whatsapp" },
+      ] : [],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async redirects() { return [{source:'/intelligence/:path*',destination:'/guidebooks/:path*',permanent:true}] },
   async headers() {
     // X-Frame-Options has no "allow this origin" form and takes precedence in

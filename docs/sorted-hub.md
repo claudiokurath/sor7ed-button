@@ -128,7 +128,7 @@ The new Planet deployment was missing its Notion publication integration. Restor
 
 Owner requested a tidier homepage with each purpose visually grouped: black mission hero, charcoal quizzes, light-grey Workshop, yellow Links and white About. Remove the redundant delivery-instructions block; consolidate the values into the About section. The hero no longer reserves a full viewport after its extra artwork/buttons were removed. Use consistent responsive band spacing, anchor offsets and reduced-motion-aware smooth anchors.
 
-The Links promotion now uses the real `/widget.js` pill in its existing `data-demo` mode, labelled SEND A LINK, with a separate VISIT LINKS PAGE link. It opens the standard demo save window and only shows the tick after that window confirms the simulation. The notice explicitly states no WhatsApp message is sent; no real save/API key is used.
+Owner correction: the homepage Links promotion uses one branded VISIT LINKS PAGE link with the SOR7ED tick. It navigates directly to `/links`; it does not mount the widget, open `/save/demo`, or imply an actual save. The separate product page retains its explicitly labelled demo.
 
 ## 6 December 2026 — phone proportions
 
