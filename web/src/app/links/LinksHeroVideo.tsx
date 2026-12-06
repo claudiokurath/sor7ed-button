@@ -10,7 +10,7 @@ export default function LinksHeroVideo() {
     if (!video) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => {
-      video.autoPlay = !reduced.matches;
+      video.autoplay = !reduced.matches;
       if (reduced.matches) video.pause();
       else void video.play().catch(() => { /* Native controls remain available. */ });
     };
