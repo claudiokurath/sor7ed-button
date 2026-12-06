@@ -1,7 +1,6 @@
 import { INTERACTIVE_TOOL_ROUTES } from '@/lib/standaloneRoutes'
 import { ArrowIcon } from '@/components/ArrowIcon'
 import Link from 'next/link'
-import type { CSSProperties } from 'react'
 import { getCategoryStyle } from '@/lib/categoryStyles'
 import { ToolWhatsAppCta } from '@/components/ToolWhatsAppCta'
 import { ContentCover } from '@/components/ContentCover'
@@ -24,17 +23,24 @@ export function ContentCard({ href, title, summary, category, coverImage, layout
   const preview = item ? contentPreviewImage(item[2]) : undefined
   const heading = <h3 className="sorted-preview-title font-bebas">{title}</h3>
 
-  if (layout === 'book' && item) return (
-    <article className="sorted-guide-book" style={{ '--book-accent': categoryStyle?.accent || '#FFBA2E' } as CSSProperties}>
-      <Link href={href} aria-label={title} title={title}>
-        <ContentCover src={preview || coverImage} fallbackSrc={preview ? coverImage : undefined} />
-        {categoryStyle ? <span className="sorted-guide-book__category">{categoryStyle.label}</span> : null}
-        <h3>{title}</h3>
-        {description ? <p className="sorted-guide-book__intro">{description}</p> : null}
-        <span className="sorted-guide-book__arrow"><ArrowIcon /></span>
-      </Link>
-    </article>
-  )
+  if (layout === 'book' && item) {
+    const intro = description?.split(/(?<=[.!?])\s+(?=[A-Z])/).slice(0, 2).join(' ')
+    const introId = `preview-intro-${item[2]}`
+    return (
+      <article className="sorted-guide-book sorted-art-card">
+        <Link href={href} aria-label={title} aria-describedby={intro ? introId : undefined}>
+          <div className="sorted-art-card__image" aria-hidden="true">
+            <ContentCover src={preview || coverImage} fallbackSrc={preview ? coverImage : undefined} />
+          </div>
+          <div className="sorted-art-card__copy">
+            <h3 className="sorted-art-card__title">{title}</h3>
+            {intro ? <p className="sorted-art-card__intro" id={introId}>{intro}</p> : null}
+          </div>
+          <span className="sorted-art-card__action">{item[1] === 'tools' ? 'Try it' : 'Read it'} <ArrowIcon /></span>
+        </Link>
+      </article>
+    )
+  }
 
   if (layout === 'row' && item?.[1] === 'guidebooks') return (
     <article className="sorted-guide-row">

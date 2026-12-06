@@ -22,5 +22,6 @@ export function ContentCover({ src, fallbackSrc }: { src?: string | null; fallba
   return <Image src={source} alt="" width={640} height={400} unoptimized={!optimize}
     sizes="(max-width: 599px) 90vw, (max-width: 959px) 45vw, 25vw"
     loading="lazy" referrerPolicy="no-referrer" className="sorted-preview-cover"
+    data-supplied-preview={source.startsWith('/images/content-previews/')}
     onError={() => setFailedSources(values => [...values, source])} />
 }
