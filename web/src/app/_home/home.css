@@ -619,10 +619,11 @@ html:has(.s7--hub) { scroll-behavior:smooth; }
   .s7--hub .s7-nav--shared .s7-member-login { font-size:11px; }
   .s7--hub .s7-wrap { padding-inline:20px; }
   .s7--hub .s7-hero { padding-block:32px 36px; }
-  .s7--hub .s7-hero .s7-h1 { font-size:clamp(2rem,8.5vw,2.75rem); line-height:1.08; }
+  .s7--hub .s7-hero .s7-h1 { font-size:clamp(2.5rem,10vw,3.25rem); line-height:1.08; }
   .s7--hub .s7-eyebrow { font-size:11px; line-height:1.6; letter-spacing:.14em; }
   .s7--hub .s7-hero .s7-lede { max-width:36ch; margin-top:20px; font-size:1rem; line-height:1.6; }
   .s7--hub :is(#quizzes,.s7-hub-band) { padding-block:36px; scroll-margin-top:84px; }
-  .s7--hub .s7-h2 { font-size:clamp(1.875rem,8vw,2.5rem); line-height:1.1; margin-bottom:20px; }
+  .s7--hub .s7-h2 { font-size:clamp(2.25rem,9.5vw,3rem); line-height:1.1; margin-bottom:20px; }
+  .s7--hub .s7-values-grid h3 { font-size:clamp(2rem,8.5vw,2.5rem); }
   .s7--hub .s7-hub-band .s7-lede { font-size:1rem; line-height:1.6; }
 }
