@@ -79,3 +79,7 @@ the homepage should be read as evidence that they work.
 ## Main entrance and quiz discovery — 6 December 2026
 
 SOR7ED.com is the main website. Planet Sorted’s homepage redirects to it, while deep tool, guide and quiz URLs continue serving the public content. Quiz previews appear only on the SOR7ED homepage at `#quizzes`, including Procrastination Animal. Hub navigation links directly to `/tools` and `/guidebooks` on Planet Sorted so the homepage redirect cannot create a navigation loop. The old mixed `/quizzes-and-tools` URL redirects back to the hub.
+
+## Animated quiz cards — 6 December 2026
+
+The owner-supplied `sor7ed-quiz-cards-website.html` is the hub quiz design reference: scribble-to-tick, opening lock and separating circles. Procrastination Animal remains as a fourth card with a clock illustration. Inline artwork replaces the poster thumbnails; hover and keyboard focus animate, and touch viewport entry animates only when reduced motion is off. The site keeps #FFBA2E, its existing Anton/Jost fonts and the black hub background. All four quiz destinations remain unchanged.
