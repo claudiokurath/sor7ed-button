@@ -168,7 +168,7 @@ export default function LinksPage() {
         <a href="/">SOR7ED hub</a>
         <a href="/privacy-policy">Privacy</a>
         <a href="/button-terms">Terms</a>
-        <a href="https://www.planetsorted.com">Planet SOR7ED ↗</a>
+        <a href="https://www.planetsorted.com/tools">Planet SOR7ED ↗</a>
       </footer>
     </div>
   );

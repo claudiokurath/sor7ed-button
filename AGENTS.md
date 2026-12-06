@@ -5,6 +5,8 @@ Owner decision, 28 November 2026: keep the button's existing member database as 
 Sorted's main hub is sor7ed.com: central member account, Button and SOR7ED Links extension. PlanetSorted remains a separate public tools/guidebooks website, with no separate member sign-in.
 Owner decision, 4 December 2026: one repository. Planet Sorted's code now lives in `planet/` (imported with full history). Deployments, domains, databases and auth stay separate. `planet/AGENTS.md` holds Planet Sorted's own rules and applies to everything under `planet/`. See `docs/monorepo.md`.
 
+Owner decision, 6 December 2026: SOR7ED.com is the main entrance. The Planet homepage redirects to it, while existing public content routes continue working. Quiz previews appear only on the hub homepage at `#quizzes`; tools and guidebooks have their own links.
+
 ## Brand
 Use **SOR7ED** in visible product names, controls, taglines and brand references. Display headings in capitals using Anton. Use black backgrounds, #141414 charcoal panels, white/light-grey text and #FFBA2E yellow accents. Leave ordinary uses of “sorted” in prose and registered legal names unchanged. Technical identifiers (repo name, package scopes, cookie names, domain `sor7ed.com`, Meta template names) remain unchanged.
 
