@@ -25,6 +25,18 @@ Only the source repository is consolidated. Databases, domains, auth and WhatsAp
 - `planet-ci.yml` — Planet Sorted typecheck, tests and lint; only runs for `planet/**`.
 - `mobile.yml` — unchanged.
 
+## Main entrance and source refresh — 6 December 2026
+
+SOR7ED.com is the main website and the only quiz-preview listing (`#quizzes`).
+Planet Sorted's homepage redirects to the hub; its existing tool, guidebook and
+individual quiz URLs stay available. This is a homepage/navigation change,
+not a Vercel Git-source or CRM-job cutover.
+
+The subtree now includes Planet main at
+`4a407e9858887a8b2b989ae790b3a44ad6718bd8` (PR #136), including removed animal
+tiles, hub redirects, separate tools and same-origin cover optimization.
+The tree still matches that source except for the removed broken `mix` gitlink.
+
 ## Verified import snapshot — 5 December 2026
 
 The `planet/` subtree was refreshed from `claudiokurath/planetsorted` main

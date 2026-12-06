@@ -1,0 +1,45 @@
+
+.qh-quiz{--y:#FFBA2E;--k:#111;--g:#363636;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;max-width:none;margin:0 auto;padding:16px 8px 28px}
+.qh-card{width:100%;min-width:0;position:relative;display:flex;flex-direction:column;aspect-ratio:3/4;min-height:460px;background:var(--y);color:var(--k);border-radius:22px;padding:24px;text-decoration:none;overflow:hidden;
+  box-shadow:0 0 0 0 var(--k);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.qh-card:hover,.qh-card:focus-visible,.qh-card.is-on{transform:translateY(-8px) rotate(-1deg);box-shadow:8px 10px 0 0 var(--k);outline:none}
+.qh-tag{align-self:flex-start;background:var(--k);color:var(--y);font:600 12px/1.4 'Jost',sans-serif;letter-spacing:1.4px;max-width:100%;padding:8px 12px;border-radius:4px}
+.qh-art{min-width:0;width:100%;flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.qh-art svg{width:100%;height:100%;max-height:260px;overflow:visible}
+.qh-q{font:400 clamp(30px,3.2vw,40px)/1 'Anton',sans-serif;text-transform:uppercase;margin:0}
+.qh-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font:300 15px/1.3 'Jost',sans-serif}
+.qh-go{flex:none;width:52px;height:52px;border-radius:50%;background:var(--k);display:grid;place-items:center;transition:width .35s,border-radius .35s}
+.qh-go span{font:400 18px 'Anton',sans-serif;text-transform:uppercase;color:#fff;max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .35s}
+.qh-go svg{flex:none}
+.qh-card:hover .qh-go,.qh-card:focus-visible .qh-go,.qh-card.is-on .qh-go{width:150px;border-radius:30px;display:flex;gap:10px;justify-content:center}
+.qh-card:hover .qh-go span,.qh-card:focus-visible .qh-go span,.qh-card.is-on .qh-go span{max-width:100px}
+/* Brain Type: scribble untangles into a tick */
+.qh-scrib{stroke-dasharray:2600;stroke-dashoffset:0;transition:stroke-dashoffset .8s ease-in,opacity .2s .7s}
+.qh-tick{stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset .45s ease-out .75s}
+.qh-card:hover .qh-scrib,.qh-card:focus-visible .qh-scrib,.qh-card.is-on .qh-scrib{stroke-dashoffset:2600;opacity:0}
+.qh-card:hover .qh-tick,.qh-card:focus-visible .qh-tick,.qh-card.is-on .qh-tick{stroke-dashoffset:0}
+/* Hidden Strength: lock opens, sparks pop */
+.qh-shackle{transition:transform .45s cubic-bezier(.3,1.6,.5,1);transform-origin:186px 100px}
+.qh-card:hover .qh-shackle,.qh-card:focus-visible .qh-shackle,.qh-card.is-on .qh-shackle{transform:translateY(-22px) rotate(28deg)}
+.qh-spark{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center;transition:opacity .3s,transform .4s cubic-bezier(.3,1.8,.5,1)}
+.qh-card:hover .qh-spark,.qh-card:focus-visible .qh-spark,.qh-card.is-on .qh-spark{opacity:1;transform:scale(1)}
+.qh-spark:nth-child(2){transition-delay:.08s}.qh-spark:nth-child(3){transition-delay:.16s}.qh-spark:nth-child(4){transition-delay:.24s}
+/* Self-Perception Gap: circles pull apart, the ? appears */
+.qh-you,.qh-them{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.qh-card:hover .qh-you,.qh-card:focus-visible .qh-you,.qh-card.is-on .qh-you{transform:translateX(-50px)}
+.qh-card:hover .qh-them,.qh-card:focus-visible .qh-them,.qh-card.is-on .qh-them{transform:translateX(50px)}
+.qh-mark{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;transition:opacity .3s .15s,transform .45s .15s cubic-bezier(.3,1.8,.5,1)}
+.qh-card:hover .qh-mark,.qh-card:focus-visible .qh-mark,.qh-card.is-on .qh-mark{opacity:1;transform:scale(1)}
+@media (prefers-reduced-motion:reduce){.qh-quiz *{transition:none!important}}
+
+.qh-card:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.qh-foot>span:first-child{min-width:0;flex:1}
+.qh-go{display:flex;align-items:center;justify-content:center;gap:0;flex-shrink:0}
+.qh-q{overflow-wrap:break-word}
+.qh-card .qh-q{font-size:clamp(1.75rem,2.5vw,2.3rem)}
+.qh-card .qh-art{margin:12px 0;min-height:120px}
+.qh-clock-hand{transform-origin:150px 130px;transition:transform .55s cubic-bezier(.3,1.4,.5,1)}
+.qh-card:hover .qh-clock-hand,.qh-card:focus-visible .qh-clock-hand,.qh-card.is-on .qh-clock-hand{transform:rotate(90deg)}
+@media(max-width:1100px){.qh-quiz{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.qh-quiz{grid-template-columns:minmax(0,1fr);max-width:420px;margin-inline:auto;gap:28px}.qh-card{min-height:450px}.qh-card .qh-q{font-size:2.2rem}}
+@media(prefers-reduced-motion:reduce){.qh-card:hover,.qh-card:focus-visible,.qh-card.is-on{transform:none}.qh-quiz *{animation:none!important;transition:none!important}}

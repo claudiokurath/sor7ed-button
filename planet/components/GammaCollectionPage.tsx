@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { CollectionCatalog } from '@/components/CollectionCatalog'
 import { COLLECTION_COPY } from '@/lib/content/collectionCopy'
 import styles from './GammaCollectionPage.module.css'
+import { ContentCard } from '@/components/ContentCard'
 
 export function GammaCollectionPage({ collection }: { collection: keyof typeof COLLECTION_COPY }) {
   const copy = COLLECTION_COPY[collection]
@@ -18,6 +19,15 @@ export function GammaCollectionPage({ collection }: { collection: keyof typeof C
       <div className={`${styles.panel} ${styles.catalog}`}>
         <CollectionCatalog type={guidebook ? 'Article' : 'Tool'} />
       </div>
+
+      {!guidebook ? <section className={styles.panel} aria-labelledby="money-reset-heading">
+        <h2 id="money-reset-heading">Money Reset</h2>
+        <div style={{ maxWidth: 420, margin: '0 auto' }}>
+          <ContentCard href="/adhd-money-reset" title="ADHD Money Reset"
+            summary="Bring income, bills and money leaks together into a practical plan."
+            category="Wealth" coverImage="/downloads/quiz-posters/adhd-money-reset-poster.png" />
+        </div>
+      </section> : null}
 
       {guidebook ? (
         <section className={`${styles.panel} ${styles.yellow}`} aria-labelledby="collection-journey-heading">

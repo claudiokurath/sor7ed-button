@@ -2,7 +2,7 @@ interface BrandLogoProps {
   className?: string
 }
 
-/** The wordmark's luminance supplies its alpha, leaving no opaque backdrop. */
+/** The owner's exact white wordmark and yellow O, retaining the supplied colours. */
 export function BrandLogo({ className = '' }: BrandLogoProps) {
-  return <span role="img" aria-label="SOR7ED" className={`sorted-brand-logo ${className}`} />
+  return <img src="/images/sor7ed-logo-white.png" alt="SOR7ED" width={1832} height={430} className={`sorted-brand-logo ${className}`} />
 }

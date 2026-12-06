@@ -80,7 +80,7 @@ export default function AboutPage() {
               WhatsApp thread, with a backup in your SOR7ED account.
             </p>
             <p>
-              <a href="https://www.planetsorted.com">Planet SOR7ED</a> is our
+              <a href="https://www.planetsorted.com/tools">Planet SOR7ED</a> is our
               public website for practical tools and guidebooks across Mind,
               Wealth, Body, Tech, Connection, Impression and Growth.
             </p>

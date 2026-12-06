@@ -32,6 +32,8 @@
 
 ## Executive Summary
 
+**6 December 2026 — main hub and quiz placement:** SOR7ED.com is the main hub and the only quiz-discovery listing. Planet Sorted’s homepage redirects permanently there; `/quizzes-and-tools` redirects to the hub’s `#quizzes` section. Existing quiz, tool and guide routes continue working. The Procrastination Animal intro icon row is removed. Money Reset belongs with Tools. Synced Notion cover images use the same-origin image optimizer; external CMS covers retain direct loading.
+
 **5 December 2026 — Notion preview covers:** Tool and guidebook catalogues select and pass the existing synced `cover_image` into compact preview cards. Artwork is contained rather than cropped, lazy-loaded, and omitted if unavailable. The existing Notion cover sync, published-content checks and category grid remain authoritative; no substitute tool artwork is added.
 
 **5 December 2026 — Procrastination Animal:** `/procrastination-animal` is a free, browser-only six-question reflection linked from Quizzes and tools. It retains the owner-supplied Bear, Magpie, Possum and Squirrel copy, one-point answer counts and earliest-selected tie resolution. Black/charcoal, #FFBA2E and uppercase Anton match the site. No login, storage, account creation or message delivery is added.
@@ -421,9 +423,8 @@ Hairlines are `1px solid rgba(255,255,255,0.12)`. No gradients. Cards are square
 - The `font-bebas` utility and `--font-bebas` var are retained as the display alias — they now resolve to Anton. Bebas Neue itself is removed.
 
 ### Logo
-- **Wordmark:** `SOR7ED` — the **O** is the tangle mark, the **7** is the cut where the **T** was. Real asset: `public/images/sor7ed-logo-white.png` (white) / `sor7ed-logo.png` (dark).
-- **Mark:** the tangle — overlapping hand-drawn thin rings forming a knot/rose. Real asset: `public/images/sorted-button/tangle.png` (used as favicon, `app/icon.png`). White for structural use; gold only when it carries the accent (never both in one lockup).
-- **Motif:** a loose grey scribble resolving into the clean tangle = "chaos → clarity." Use sparingly — hero, section breaks, the article gate.
+- Owner update, 6 December 2026: use the exact supplied `brand/sor7ed-master.svg` artwork: thin white lettering and a black scribble in a solid yellow O. Do not recreate its lettering or apply a monochrome CSS mask to the wordmark.
+- The generated wordmark is `public/images/sor7ed-logo-white.png`; square icons use the O cropped directly from the same source. `scripts/build-brand-assets.mjs` exports all active brand assets.
 - Clear space around any lockup ≥ the cap height of the wordmark.
 
 ### Imagery

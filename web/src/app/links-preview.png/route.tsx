@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 
 export async function GET() {
   const [mark, wordmark, anton] = await Promise.all([
-    readFile(join(process.cwd(), "public/static/tangle-white.png")),
+    readFile(join(process.cwd(), "public/static/sor7ed-icon.png")),
     readFile(join(process.cwd(), "public/static/sor7ed-logo-white.png")),
     readFile(join(process.cwd(), "public/fonts/Anton-Regular.ttf")),
   ]);
@@ -28,7 +28,7 @@ export async function GET() {
         src={`data:image/png;base64,${mark.toString("base64")}`}
         alt=""
         width={280}
-        height={289}
+        height={280}
       />
       <div style={{ display: "flex", flexDirection: "column", marginLeft: 38 }}>
         <div
