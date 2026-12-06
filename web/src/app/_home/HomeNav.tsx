@@ -10,7 +10,7 @@ export default function HomeNav({ linksPage = false, innerPage = false }: { link
   return (
     <header className="s7-nav s7-nav--shared">
       <a className="s7-brand" href={linksPage || innerPage ? "/" : "#top"} aria-label="SOR7ED home" onClick={closeMenu}><BrandLogo /></a>
-      <a className="s7-member-login" href="/account" onClick={closeMenu}>My Account</a>
+      <a className="s7-member-login" href="/account" onClick={closeMenu}>SOR7ED ACCOUNT</a>
       <details ref={menuRef} className="s7-menu" onKeyDown={event => {
         if (event.key === "Escape") {
           closeMenu();
@@ -21,10 +21,10 @@ export default function HomeNav({ linksPage = false, innerPage = false }: { link
         <nav aria-label="Primary navigation" className="s7-menu-links" onClick={event => {
           if ((event.target as HTMLElement).closest("a")) closeMenu();
         }}>
-          <a href="/">Home</a>
-          <a href="/workshop">Workshop</a>
-          <a href="/links">Links</a>
-          <a href="/account">My Account</a>
+          <a href="/workshop">SOR7ED WORKSHOP</a>
+          <a href="/links">SOR7ED LINK</a>
+          <a href="/account">SOR7ED ACCOUNT</a>
+          <a href="/">SOR7ED HOME</a>
         </nav>
       </details>
     </header>
