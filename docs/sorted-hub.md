@@ -147,3 +147,5 @@ Primary navigation uses the owner’s exact labels and order: SOR7ED WORKSHOP, S
 Links now leads with the existing explainer video, enlarged in a viewport-height black hero, followed by the SOR7ED Links title and official tagline. Attempt muted inline autoplay with native controls; reduced-motion preference disables autoplay and pauses playback. Chrome installation follows the three-step explanation rather than leading the page. Links content is centered too; its separate demo remains further down.
 
 Above each hub navigation card, show a short centered explanation: Workshop offers free tools and plain-language everyday guides; Links keeps articles, videos and pages in WhatsApp for later. Each description stays with its matching card when stacked on phones.
+
+Owner update: Workshop and Links navigation cards use landscape layouts, with artwork beside centered labels, headings and supporting copy. Keep the explanations above each card. Show two wide cards on large screens and stack them at narrower widths; retain their destinations and animations. Quiz and Workshop Tools/Guides card proportions are unchanged.
