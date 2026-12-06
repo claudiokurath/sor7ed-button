@@ -603,3 +603,26 @@ html:has(.s7--hub) { scroll-behavior:smooth; }
 .s7-hub-band :is(a,button):focus-visible { outline:3px solid #111; outline-offset:5px; }
 
 .s7-hub-band .s7-h2 { margin-inline:auto; }
+
+/* Phone layouts use their own proportions rather than the desktop zoom. */
+@media(max-width:767px) {
+  .s7--hub { zoom:1; min-height:100svh; }
+  .s7-nav--shared { display:grid; grid-template-columns:minmax(0,1fr) auto 44px; align-items:center; gap:8px; padding:12px 16px; }
+  .s7-nav--shared .s7-brand { min-width:0; min-height:44px; justify-content:flex-start; }
+  .s7-nav--shared .s7-brand img { width:100%; max-width:170px; height:auto; }
+  .s7-nav--shared .s7-member-login { position:static; min-height:44px; padding:8px 10px; font-size:11px; white-space:nowrap; }
+  .s7-nav--shared .s7-menu { grid-column:3; }
+  .s7-nav--shared .s7-menu > summary { width:44px; min-width:44px; min-height:44px; padding:8px; }
+  .s7-nav--shared .s7-menu-links { left:auto; right:0; transform:none; max-height:calc(100dvh - 100px); }
+  .s7--hub .s7-nav--shared :is(.s7-brand,.s7-member-login,.s7-menu>summary,.s7-menu-links a) { min-height:44px; }
+  .s7--hub .s7-nav--shared .s7-menu > summary { min-width:44px; }
+  .s7--hub .s7-nav--shared .s7-member-login { font-size:11px; }
+  .s7--hub .s7-wrap { padding-inline:20px; }
+  .s7--hub .s7-hero { padding-block:32px 36px; }
+  .s7--hub .s7-hero .s7-h1 { font-size:clamp(2rem,8.5vw,2.75rem); line-height:1.08; }
+  .s7--hub .s7-eyebrow { font-size:11px; line-height:1.6; letter-spacing:.14em; }
+  .s7--hub .s7-hero .s7-lede { max-width:36ch; margin-top:20px; font-size:1rem; line-height:1.6; }
+  .s7--hub :is(#quizzes,.s7-hub-band) { padding-block:36px; scroll-margin-top:84px; }
+  .s7--hub .s7-h2 { font-size:clamp(1.875rem,8vw,2.5rem); line-height:1.1; margin-bottom:20px; }
+  .s7--hub .s7-hub-band .s7-lede { font-size:1rem; line-height:1.6; }
+}

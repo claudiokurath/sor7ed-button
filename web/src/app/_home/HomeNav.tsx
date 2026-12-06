@@ -8,7 +8,7 @@ export default function HomeNav({ linksPage = false, innerPage = false }: { link
   const menuRef = useRef<HTMLDetailsElement>(null);
   const closeMenu = () => menuRef.current?.removeAttribute("open");
   return (
-    <header className="s7-nav">
+    <header className="s7-nav s7-nav--shared">
       <a className="s7-brand" href={linksPage || innerPage ? "/" : "#top"} aria-label="SOR7ED home" onClick={closeMenu}><BrandLogo /></a>
       <a className="s7-member-login" href="/account" onClick={closeMenu}>Member log in</a>
       <details ref={menuRef} className="s7-menu" onKeyDown={event => {
