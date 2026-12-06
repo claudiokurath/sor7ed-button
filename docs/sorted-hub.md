@@ -103,3 +103,17 @@ Remove the homepage hero’s “Choose where to start” and “Our vision” li
 Remove About’s “Support that fits real life” and two-column product/member sections.
 Keep its short introduction, and use the shared header (bounded logo, member login,
 working hub/quiz links) and footer instead of obsolete CSS-module header classes.
+
+## 6 December 2026 — larger wordmark, restrained animation and Workshop video
+
+The owner removed standalone hero scribbles from the hub and Links, enlarged the shared full wordmark, and requested subtle turbulence only inside its O. The generated header SVG clips motion to that area, leaving the letters and outer disc still, and disables motion for reduced-motion preferences.
+
+The separately supplied square icon artwork replaces the prior cropped O in favicons, web-app/mobile icons and Chrome/Firefox 0.2.9 packages. The full wordmark upload is unchanged.
+
+Move the Planet explainer from the hub homepage to `/workshop`, linked from the menu. The hub retains its quiz cards; Workshop has separate Tools and Guidebooks sections. The Links product explainer remains on `/links`.
+
+Owner confirmed the name **SOR7ED WORKSHOP**. `/lab` redirects permanently to `/workshop`.
+
+Final owner naming: **SOR7ED WORKSHOP**, containing **GUIDES** and **TOOLS**. Customer-facing Guidebooks labels become Guides; existing `/guidebooks` paths and CMS identifiers remain unchanged.
+
+Add a separate **SOR7ED LINKS** section on the hub after the quizzes, pointing directly to `/links`. Workshop contains Guides and Tools; Links has its own product page.

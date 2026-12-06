@@ -15,7 +15,7 @@ export default async function Image() {
         <span>Keep what helps.</span>
         <span style={{ color: "#ffba2e", marginTop: 12 }}>Come back to it.</span>
       </div>
-      <div style={{ display: "flex", fontSize: 25, color: "#bdbdbd" }}>Links · Tools and guidebooks · Your account · sor7ed.com</div>
+      <div style={{ display: "flex", fontSize: 25, color: "#bdbdbd" }}>Links · Tools and guides · Your account · sor7ed.com</div>
     </div>,
     size,
   );

@@ -10,3 +10,5 @@
 .sorted-menu-links :is(a,button):hover,.sorted-menu-links a[aria-current=page] { background:#ffffff0d; color:var(--sor7ed-gold, #FFBA2E); }
 .sorted-menu-header :is(a,button,summary):focus-visible { outline:2px solid var(--sor7ed-gold, #FFBA2E); outline-offset:3px; }
 @media print { .sorted-menu-header { display:none; } }
+
+.sorted-menu-brand .sorted-brand-logo { width:auto; height:56px; }

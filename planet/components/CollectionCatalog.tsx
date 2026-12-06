@@ -58,14 +58,14 @@ interface CollectionCatalogProps {
 export async function CollectionCatalog({ type, heading, description }: CollectionCatalogProps) {
   const result = await loadCollectionCatalog(type)
   const route = type === 'Tool' ? '/tools' : '/guidebooks'
-  const label = type === 'Tool' ? 'tools' : 'guidebooks'
+  const label = type === 'Tool' ? 'tools' : 'guides'
 
   return (
     <section id="collection-content" aria-labelledby="collection-heading" className="w-full scroll-mt-28">
       <LiveContentRefresh />
       <header className="mb-8 text-center">
         <h2 id="collection-heading" className="font-bebas text-4xl uppercase text-white sm:text-5xl">
-          {heading ?? (type === 'Tool' ? 'The free tools' : 'Library of guidebooks')}
+          {heading ?? (type === 'Tool' ? 'The free tools' : 'Library of guides')}
         </h2>
         {description ? <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-neutral-300 sm:text-lg">{description}</p> : null}
       </header>

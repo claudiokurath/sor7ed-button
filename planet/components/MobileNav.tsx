@@ -86,7 +86,7 @@ export function MobileNav() {
     },
     {
       href: '/guidebooks',
-      label: 'Guidebooks',
+      label: 'Guides',
       match: (p: string) => p === '/guidebooks' || p.startsWith('/guidebooks/'),
       icon: ICONS.guide,
     },

@@ -40,7 +40,7 @@
 /* Shared public-site header: centred logo, icon-only burger, no label. */
 .s7-nav { position:sticky; top:0; z-index:50; display:flex; flex-direction:column; align-items:center; gap:4px; padding:14px 20px 8px; border-bottom:1px solid #ffffff20; background:#000; color:#fff; }
 .s7-brand { display:inline-flex; align-items:center; justify-content:center; min-height:44px; text-decoration:none; }
-.s7-nav .s7-brand img { width:auto; height:32px; }
+.s7-nav .s7-brand img { width:auto; height:56px; }
 .s7-member-login { position:absolute; top:14px; right:24px; display:flex; align-items:center; min-height:44px; padding:8px 12px; border:1px solid var(--sor7ed-yellow); color:var(--sor7ed-yellow); font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; }
 .s7-member-login:hover { background:var(--sor7ed-yellow); color:#000; }
 @media(max-width:600px) { .s7-member-login { top:auto; bottom:8px; right:16px; padding-inline:10px; font-size:11px; } }
@@ -478,8 +478,6 @@
 .s7-wrap { max-width:1440px; padding-inline:clamp(20px,5vw,64px); }
 .s7-hero { min-height:100svh; grid-template-columns:minmax(0,1fr); justify-items:center; align-content:start; padding-block:clamp(24px,3vw,56px) 32px; gap:0; text-align:center; }
 .s7-hero-copy { width:100%; max-width:1120px; }
-.s7-hero-scribble { width:192px; aspect-ratio:1; margin:0 auto 20px; overflow:hidden; }
-.s7-hero-scribble :is(video,img) { display:block; width:100%; height:100%; object-fit:contain; }
 .s7-hero .s7-h1 { margin:0; font:400 clamp(3rem,5vw,6.5rem)/1.08 Anton,'Arial Narrow',sans-serif; text-transform:uppercase; letter-spacing:0; }
 .s7-hero .s7-h1 em { color:var(--sor7ed-yellow); }
 .s7-hero .s7-lede { max-width:52ch; margin:24px auto 0; color:#d4d4d4; font-size:clamp(1.125rem,1.4vw,1.5rem); line-height:1.55; }
@@ -501,7 +499,6 @@
 .s7-footer-publisher a { color:#bbb; }
 @media(max-width:767px) {
   .s7-hero { padding-top:24px; }
-  .s7-hero-scribble { width:144px; margin-bottom:16px; }
   .s7-hero .s7-h1 { font-size:clamp(2.5rem,10.5vw,4.6rem); }
   .s7-hero .s7-lede { margin-top:20px; font-size:1.0625rem; }
   .s7-hero .s7-ctas { margin-top:24px; }
@@ -567,3 +564,11 @@
 
 .s7-about-intro { max-width:900px; padding-block:64px 80px; text-align:center; }
 .s7-about-intro .s7-lede { max-width:40ch; margin-inline:auto; }
+
+.s7-workshop-resources { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:48px; padding-block:0 80px; }
+.s7-workshop-resources .s7-btn { margin-top:20px; }
+@media(max-width:600px) { .s7-workshop-resources { grid-template-columns:minmax(0,1fr); gap:48px; } }
+
+.s7-links-intro { text-align:center; }
+.s7-links-intro .s7-lede { max-width:40ch; margin-inline:auto; }
+.s7-links-intro .s7-btn { margin-top:24px; }

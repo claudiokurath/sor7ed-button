@@ -16,7 +16,7 @@ export function SmartNav() {
   const navLinks = [
     { label: 'SOR7ED hub', href: 'https://www.sor7ed.com/' },
     { label: 'Toolbox', href: '/tools' },
-    { label: 'Guidebooks', href: '/guidebooks' },
+    { label: 'Guides', href: '/guidebooks' },
     { label: 'About', href: '/about' },
   ]
 

@@ -8,8 +8,8 @@ const rendered = await sharp(source).resize(1920).png().toBuffer();
 // Bounds measured on the supplied 1920 x 1080 artwork, including a small black margin.
 const wordmark = await sharp(rendered).extract({ left: 234, top: 371, width: 1453, height: 335 })
   .resize(1832, 430, { fit: 'contain', background: '#000' }).png({ compressionLevel: 9 }).toBuffer();
-const icon = await sharp(rendered).extract({ left: 440, top: 363, width: 352, height: 352 })
-  .resize(1024).png({ compressionLevel: 9 }).toBuffer();
+const iconSource = await readFile(new URL('brand/sor7ed-icon-master.svg', root));
+const icon = await sharp(iconSource).resize(1024).png({ compressionLevel: 9 }).toBuffer();
 
 async function save(path, data) {
   const url = new URL(path, root);
@@ -20,6 +20,10 @@ for (const path of ['brand/sor7ed-wordmark.png', 'web/public/static/sor7ed-logo-
   'planet/public/images/sor7ed-logo-white.png', 'mobile/assets/images/sor7ed-logo-white.png']) {
   await save(path, wordmark);
 }
+// Only the inner O is displaced. The full wordmark and outer yellow disc stay fixed.
+const animatedWordmark = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1832" height="430" viewBox="0 0 1832 430"><style>@media(prefers-reduced-motion:reduce){.scribble-motion{display:none}}</style><defs><image id="wordmark" width="1832" height="430" xlink:href="data:image/png;base64,${wordmark.toString('base64')}"/><clipPath id="inner-o"><ellipse cx="481" cy="215" rx="184" ry="186"/></clipPath><filter id="turbulence" x="270" y="0" width="430" height="430" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="7" result="noise"><animate attributeName="baseFrequency" values=".018;.024;.018" dur="7s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></defs><use xlink:href="#wordmark"/><g class="scribble-motion" clip-path="url(#inner-o)"><use xlink:href="#wordmark" filter="url(#turbulence)"/></g></svg>`;
+await save('web/public/static/sor7ed-logo-animated.svg', animatedWordmark);
+await save('planet/public/images/sor7ed-logo-animated.svg', animatedWordmark);
 await save('brand/sor7ed-icon.png', icon);
 await save('mobile/assets/images/icon.png', icon);
 await save('web/src/app/icon.png', await sharp(icon).resize(512).png().toBuffer());
@@ -56,7 +60,7 @@ for (let y = 0; y < info.height; y++) for (let x = 0; x < info.width; x++) {
   const i = (y * info.width + x), s = i * 3, d = i * 4;
   const radius = Math.hypot((x - info.width / 2) / info.width, (y - info.height / 2) / info.height);
   rgba[d] = rgba[d + 1] = rgba[d + 2] = 255;
-  rgba[d + 3] = radius < .425 ? 255 - Math.max(data[s], data[s + 1], data[s + 2]) : 0;
+  rgba[d + 3] = radius < .39 ? 255 - Math.max(data[s], data[s + 1], data[s + 2]) : 0;
 }
 const mask = await sharp(rgba, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer();
 await save('web/public/static/tangle.png', mask);

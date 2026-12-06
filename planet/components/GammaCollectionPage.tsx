@@ -11,7 +11,7 @@ export function GammaCollectionPage({ collection }: { collection: keyof typeof C
   return (
     <div className={styles.page}>
       <header className={`${styles.panel} ${styles.introduction}`}>
-        <p className={styles.eyebrow}>{guidebook ? 'Guidebooks · Read at your pace' : 'Toolbox · One clear next step'}</p>
+        <p className={styles.eyebrow}>{guidebook ? 'Guides · Read at your pace' : 'Toolbox · One clear next step'}</p>
         <h1>{copy.title}</h1>
         <p>{copy.description}</p>
       </header>

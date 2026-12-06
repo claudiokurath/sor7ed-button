@@ -46,7 +46,7 @@ export function contentStructuredData(title: string, description: string, path: 
         publisher: { '@id': `${SEO_SITE}/#organization` }, isPartOf: { '@id': `${SEO_SITE}/#website` }, mainEntityOfPage: url },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: SEO_BRAND, item: SEO_SITE + '/' },
-        { '@type': 'ListItem', position: 2, name: type === 'Tool' ? 'Toolbox' : 'Guidebooks', item: `${SEO_SITE}/${type === 'Tool' ? 'tools' : 'guidebooks'}` },
+        { '@type': 'ListItem', position: 2, name: type === 'Tool' ? 'Toolbox' : 'Guides', item: `${SEO_SITE}/${type === 'Tool' ? 'tools' : 'guidebooks'}` },
         { '@type': 'ListItem', position: 3, name: seoText(title, 200), item: url },
       ] },
     ],

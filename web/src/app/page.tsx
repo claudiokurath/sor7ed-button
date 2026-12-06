@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import FeaturedQuizzes from "./_home/FeaturedQuizzes";
-import HeroScribble from "./_home/HeroScribble";
 import HomeNav from "./_home/HomeNav";
 import { Footer } from "./_home/Sections";
 import "./_home/home.css";
@@ -27,7 +26,7 @@ export const metadata: Metadata = {
 
 /*
  * Hub order (owner update, 6 December 2026):
- * mission → explainer → optional quizzes → how it connects → values → footer.
+ * mission → optional quizzes → Links → how it connects → values → footer.
  * Copy describes only what is live. Availability is not end-to-end delivery:
  * never imply that signing in or requesting confirms arrival in WhatsApp.
  */
@@ -46,7 +45,6 @@ export default function HomePage() {
         <main id="main">
           <section className="s7-wrap s7-hero" aria-labelledby="hero-title">
             <div className="s7-hero-copy">
-              <HeroScribble />
               <p className="s7-eyebrow">Live your life the SOR7ED way.</p>
               <h1 id="hero-title" className="s7-h1">
                 Practical support for brains that
@@ -59,18 +57,14 @@ export default function HomePage() {
             </div>
           </section>
 
-          <section className="s7-wrap s7-hub-video" aria-label="Watch how SOR7ED helps">
-              <div className="s7-hub-explainer">
-                <video controls muted playsInline preload="none" width={1920} height={1080}
-                  poster="/media/planet-sorted-explainer-poster.jpg" aria-label="How SOR7ED helps">
-                  <source src="/media/planet-sorted-explainer.mp4" type="video/mp4" />
-                  <a href="/media/planet-sorted-explainer.mp4">Watch the SOR7ED explainer</a>
-                </video>
-                <p>28 seconds. Play when you’re ready. Sound optional.</p>
-              </div>
-          </section>
-
           <FeaturedQuizzes />
+
+          <section className="s7-wrap s7-hub s7-links-intro" id="links" aria-labelledby="links-heading">
+            <p className="s7-eyebrow">Keep something useful</p>
+            <h2 className="s7-h2" id="links-heading">SOR7ED Links</h2>
+            <p className="s7-lede">Keep useful articles, videos and web pages in your WhatsApp thread. Ready when you want to come back to them.</p>
+            <a className="s7-btn s7-btn--primary" href="/links">Explore SOR7ED Links <span aria-hidden="true">→</span></a>
+          </section>
 
           <section id="how-it-connects" className="s7-section s7-section--yellow" aria-labelledby="connect-heading">
             <div className="s7-wrap">

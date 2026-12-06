@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import HomeNav from "../_home/HomeNav";
-import HeroScribble from "../_home/HeroScribble";
 import HeroDemo from "../_home/HeroDemo";
 import "../_home/home.css";
 import styles from "./links.module.css";
@@ -44,7 +43,6 @@ export default function LinksPage() {
       <HomeNav linksPage />
       <main id="links-main">
         <section className={styles.hero} aria-labelledby="links-heading">
-          <HeroScribble />
           <p className={styles.eyebrow}>SOR7ED Links</p>
           <h1 className={styles.heading} id="links-heading">
             <span>Keep the good stuff.</span>
@@ -133,7 +131,7 @@ export default function LinksPage() {
               <p>
                 Yes. Sign in to SOR7ED and connect WhatsApp when prompted. You
                 may occasionally need to reconnect before sending. Planet
-                SOR7ED’s tools and guidebooks website has no separate member
+                SOR7ED’s tools and guides website has no separate member
                 sign-in.
               </p>
             </details>
