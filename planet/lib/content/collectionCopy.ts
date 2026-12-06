@@ -3,9 +3,9 @@
 export const COLLECTION_COPY = {
   "guidebook": {
     "sourceUrl": "https://untitled-3e9fdk1.gamma.site/",
-    "title": "GUIDEBOOKS FOR EVERYDAY LIFE",
+    "title": "GUIDES FOR EVERYDAY LIFE",
     "description": "Neurodivergent adults — ADHD, autism, AuDHD, bipolar, dyslexia, RSD — are told they are too much or not enough. SOR7ED guidebooks offer plain-language explanations and practical next steps for everyday life.",
-    "featureHeading": "WHAT THE GUIDEBOOKS COVER",
+    "featureHeading": "WHAT THE GUIDES COVER",
     "numbered": true,
     "features": [
       {
