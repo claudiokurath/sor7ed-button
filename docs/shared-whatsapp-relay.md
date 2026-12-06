@@ -38,3 +38,7 @@ before the API; API's build script does this explicitly. Development watch
 commands enable the development condition. The lean integration suite now
 builds and starts `api/dist/index.js` without tsx, so missing compiled workspace
 files fail CI. Docker API/worker images also compile core before launching.
+
+## 6 December 2026 — public-site domain move
+
+The new `planet` deployment serves public content. Its production routing forwards only `/api/whatsapp/webhook` and `/api/button/whatsapp` to the existing WhatsApp gateway at `https://planetsorted.vercel.app`. This retains the existing Meta signature verification, sender credentials, signed relay and request receipts. The proxy preserves request bodies and signature headers; it is an internal rewrite, never a browser redirect. Preview/local deployments continue to use their own routes. Keep the old gateway project deployed and its production hostname active; archiving its source repo does not replace this runtime dependency. No business messages or captured connection codes are replayed during verification.

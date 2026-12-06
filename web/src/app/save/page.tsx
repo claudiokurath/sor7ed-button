@@ -346,7 +346,7 @@ function SaveFlow() {
       {stage === "PREVIEW_NEEDS_WHATSAPP" && (
         <div style={{ textAlign: "center" }}>
           <p style={{ color: "#111", fontWeight: 600, marginBottom: 4 }}>Connect or reopen your WhatsApp conversation</p>
-          {requiresActiveSession && <p style={{ color: "#555", fontSize: 14 }}>An inactive conversation needs reopening before we can send without requesting a paid template.</p>}
+          {requiresActiveSession && <p style={{ color: "#555", fontSize: 14 }}>Send the prepared message in WhatsApp to reopen your conversation, then return here.</p>}
           <p style={{ color: "#555", marginBottom: 20, fontSize: 14, lineHeight: 1.5 }}>
             Tap below, then hit <strong>send</strong> on the pre-filled WhatsApp message. We’ll check your connection when you return.
           </p>
