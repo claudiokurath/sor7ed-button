@@ -3,18 +3,14 @@
 import { useRef } from "react";
 import { BrandLogo } from "../_brand/BrandLogo";
 
-/**
- * Shared centred wordmark and icon-only burger layout with Planet SOR7ED.
- * Three primary entrances (find help, keep a link, my saved), then secondary
- * links. "My saved" is the single member entry: /account sends signed-out
- * visitors to /signin, so no separate sign-in or account link is needed.
- */
+/** Shared centred wordmark, navigation menu and visible member account entry. */
 export default function HomeNav({ linksPage = false }: { linksPage?: boolean }) {
   const menuRef = useRef<HTMLDetailsElement>(null);
   const closeMenu = () => menuRef.current?.removeAttribute("open");
   return (
     <header className="s7-nav">
       <a className="s7-brand" href={linksPage ? "/" : "#top"} aria-label="SOR7ED home" onClick={closeMenu}><BrandLogo /></a>
+      <a className="s7-member-login" href="/account" onClick={closeMenu}>Member log in</a>
       <details ref={menuRef} className="s7-menu" onKeyDown={event => {
         if (event.key === "Escape") {
           closeMenu();
