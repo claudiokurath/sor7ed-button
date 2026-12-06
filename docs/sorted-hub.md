@@ -133,3 +133,7 @@ Owner correction: the homepage Links promotion uses one branded VISIT LINKS PAGE
 ## 6 December 2026 — phone proportions
 
 Use an unzoomed layout below 768px with a single-row shared header: flexible logo, visible member login and menu button. Keep 44px controls and anchor offsets below the shorter header. Tune phone heading sizes, gutters and section spacing separately from the owner's 80% desktop scale. Owner follow-up: keep the original portrait quiz cards and full-size artwork. Enlarge all phone hub headings (hero, section titles, quiz questions and values), while retaining the compact header and phone spacing.
+
+## 6 December 2026 — supplied navigation cards
+
+The owner's Workshop/Links cards are the homepage navigation, replacing the separate promotional bands. The entire Workshop card links to `/workshop`, and Links to `/links`; neither opens a save or demo flow. Keep the existing `#workshop` and `#links` anchor targets on the cards. Inside Workshop, the supplied Free Tools and Guides cards link to the existing public catalogues, Tools first. Preserve the supplied illustrations and motion, local Anton/Jost fonts, #FFBA2E, keyboard focus, phone layout and reduced-motion fallback. Quizzes remain a separate homepage section.

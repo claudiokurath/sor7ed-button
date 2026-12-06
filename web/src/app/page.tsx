@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import FeaturedQuizzes from "./_home/FeaturedQuizzes";
-import ProductButtonDemo from "./_home/ProductButtonDemo";
+import HubNavigationCards from "./_home/HubNavigationCards";
 import HomeNav from "./_home/HomeNav";
 import { Footer } from "./_home/Sections";
 import "./_home/home.css";
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 
 /*
  * Hub order (owner update, 6 December 2026):
- * mission → optional quizzes → Workshop → Links → About → footer.
+ * mission → optional quizzes → Workshop/Links navigation → About → footer.
  * Copy describes only what is live. Availability is not end-to-end delivery:
  * never imply that signing in or requesting confirms arrival in WhatsApp.
  */
@@ -56,21 +56,9 @@ export default function HomePage() {
             <FeaturedQuizzes />
           </div>
 
-          <section className="s7-hub-band s7-band--grey" id="workshop" aria-labelledby="workshop-heading">
+          <section className="s7-hub-band s7-band--yellow" aria-label="Workshop and Links">
             <div className="s7-wrap">
-              <p className="s7-eyebrow">Guides and tools</p>
-              <h2 className="s7-h2" id="workshop-heading">SOR7ED Workshop</h2>
-              <p className="s7-lede">Understand what’s going on. Find a practical next step. Explore guides and tools at your own pace.</p>
-              <a className="s7-btn s7-btn--primary" href="/workshop">Open the Workshop <span aria-hidden="true">→</span></a>
-            </div>
-          </section>
-
-          <section className="s7-hub-band s7-band--yellow" id="links" aria-labelledby="links-heading">
-            <div className="s7-wrap">
-              <p className="s7-eyebrow">Keep something useful</p>
-              <h2 className="s7-h2" id="links-heading">SOR7ED Links</h2>
-              <p className="s7-lede">Keep useful articles, videos and web pages in your WhatsApp thread. Ready when you want to come back to them.</p>
-              <ProductButtonDemo />
+              <HubNavigationCards />
             </div>
           </section>
 
