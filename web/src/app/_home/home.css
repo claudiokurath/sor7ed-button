@@ -564,3 +564,6 @@
 .s7--hub .s7-menu>summary { min-width:55px; }
 .s7--hub .s7-member-login { font-size:15px; }
 @media(max-width:600px) { .s7--hub .s7-member-login { font-size:13px; } }
+
+.s7-about-intro { max-width:900px; padding-block:64px 80px; text-align:center; }
+.s7-about-intro .s7-lede { max-width:40ch; margin-inline:auto; }

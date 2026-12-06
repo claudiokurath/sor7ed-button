@@ -4,12 +4,12 @@ import { useRef } from "react";
 import { BrandLogo } from "../_brand/BrandLogo";
 
 /** Shared centred wordmark, navigation menu and visible member account entry. */
-export default function HomeNav({ linksPage = false }: { linksPage?: boolean }) {
+export default function HomeNav({ linksPage = false, innerPage = false }: { linksPage?: boolean; innerPage?: boolean }) {
   const menuRef = useRef<HTMLDetailsElement>(null);
   const closeMenu = () => menuRef.current?.removeAttribute("open");
   return (
     <header className="s7-nav">
-      <a className="s7-brand" href={linksPage ? "/" : "#top"} aria-label="SOR7ED home" onClick={closeMenu}><BrandLogo /></a>
+      <a className="s7-brand" href={linksPage || innerPage ? "/" : "#top"} aria-label="SOR7ED home" onClick={closeMenu}><BrandLogo /></a>
       <a className="s7-member-login" href="/account" onClick={closeMenu}>Member log in</a>
       <details ref={menuRef} className="s7-menu" onKeyDown={event => {
         if (event.key === "Escape") {
@@ -22,7 +22,7 @@ export default function HomeNav({ linksPage = false }: { linksPage?: boolean }) 
           if ((event.target as HTMLElement).closest("a")) closeMenu();
         }}>
           <a href="/">SOR7ED hub</a>
-          <a href={linksPage ? "/#quizzes" : "#quizzes"}>Quizzes</a>
+          <a href={linksPage || innerPage ? "/#quizzes" : "#quizzes"}>Quizzes</a>
           <a href="https://www.planetsorted.com/tools" rel="noopener">Tools <span aria-hidden="true">↗</span></a>
           <a href="https://www.planetsorted.com/guidebooks" rel="noopener">Guidebooks</a>
           <a href="/links">Keep a link</a>

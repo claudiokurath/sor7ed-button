@@ -55,10 +55,7 @@ export default function HomePage() {
               <p className="s7-lede">
                 No judgement. No shame. Help that fits how your mind actually works — at your pace.
               </p>
-              <div className="s7-ctas">
-                <a className="s7-btn s7-btn--primary" href="#quizzes">Choose where to start <span className="s7-start-arrow" aria-hidden="true">↓</span></a>
-                <a className="s7-demo-link" href="/about#vision">Our vision <span aria-hidden="true">→</span></a>
-              </div>
+
             </div>
           </section>
 
