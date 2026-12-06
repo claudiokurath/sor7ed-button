@@ -627,7 +627,3 @@ html:has(.s7--hub) { scroll-behavior:smooth; }
   .s7--hub .s7-values-grid h3 { font-size:clamp(2rem,8.5vw,2.5rem); }
   .s7--hub .s7-hub-band .s7-lede { font-size:1rem; line-height:1.6; }
 }
-
-.s7-links-product-button { display:inline-flex; align-items:center; justify-content:center; gap:20px; max-width:100%; min-height:60px; padding:12px 22px; margin-top:28px; border-radius:999px; background:#111; color:#fff; text-decoration:none; font:400 22px/1.2 Anton,sans-serif; text-transform:uppercase; }
-.s7-links-product-button svg { flex-shrink:0; }
-.s7-links-product-button:hover { background:#292929; }
