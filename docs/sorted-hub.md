@@ -96,3 +96,10 @@ to `/account`, which keeps the existing signed-in/account and signed-out/sign-in
 
 The homepage now renders at 80% scale (including headings, media, cards and spacing).
 Primary controls retain a 44px rendered minimum height. Other app/account screens retain their sizing.
+
+## 6 December 2026 — remove repeated marketing blocks
+
+Remove the homepage hero’s “Choose where to start” and “Our vision” links.
+Remove About’s “Support that fits real life” and two-column product/member sections.
+Keep its short introduction, and use the shared header (bounded logo, member login,
+working hub/quiz links) and footer instead of obsolete CSS-module header classes.
