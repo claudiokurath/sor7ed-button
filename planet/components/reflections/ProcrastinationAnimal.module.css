@@ -10,8 +10,6 @@
 .card .eyebrow { color: #FFBA2E; font-size: .875rem; letter-spacing: .1em; text-transform: uppercase; }
 .card .note { font-size: .9375rem; color: #b5b5b5; }
 .intro { max-width: 48ch; }
-.animalRow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 292px; gap: 10px; margin: 28px 0; }
-.animalRow span { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border: 1px solid #FFBA2E66; font-size: 2rem; }
 .primary { min-height: 52px; padding: 14px 22px; border: 2px solid #FFBA2E; border-radius: 6px; background: #FFBA2E; color: #000; font: inherit; font-weight: 600; cursor: pointer; }
 .primary:hover:not(:disabled) { background: #fff; border-color: #fff; }
 .primary:disabled { opacity: .45; cursor: not-allowed; }

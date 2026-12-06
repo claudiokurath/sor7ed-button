@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { animalKeys, animals, questions, scoreAnimals, type AnimalKey } from '@/lib/reflections/procrastination'
 import styles from './ProcrastinationAnimal.module.css'
@@ -44,13 +43,12 @@ export default function ProcrastinationAnimalApp() {
   }
 
   return <div className={styles.page}>
-    <div className={styles.brand}><span>SOR7ED · THE PROCRASTINATION ZOO</span><Link href="/quizzes-and-tools">All quizzes and tools</Link></div>
+    <div className={styles.brand}><span>SOR7ED · THE PROCRASTINATION ZOO</span><a href="https://www.sor7ed.com/#quizzes">Back to SOR7ED hub</a></div>
     <section className={styles.card} aria-label="Procrastination animal quiz">
       {stage === 'intro' ? <>
         <p className={styles.eyebrow}>A tiny quiz for your big to-do list</p>
         <h1 ref={heading} tabIndex={-1}>WHAT’S YOUR <em>PROCRASTINATION ANIMAL?</em></h1>
         <p className={styles.intro}>Are you avoiding the task, or is the task avoiding you? Find out which creature is behind your delays.</p>
-        <div className={styles.animalRow} aria-label="Bear, magpie, possum and squirrel">{animalKeys.map(key => <span key={key} aria-hidden="true">{animals[key].icon}</span>)}</div>
         <button className={styles.primary} onClick={start}>Find my animal</button>
         <p className={styles.note}>6 quick questions · Just for fun · No sign-in</p>
         <p className={styles.note}>A playful reflection, not a diagnosis. Answers stay on this page and clear when you reload.</p>

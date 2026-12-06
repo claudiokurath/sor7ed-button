@@ -14,9 +14,8 @@ export function SmartNav() {
   if (isStandaloneToolRoute(pathname)) return null
 
   const navLinks = [
-    { label: 'Home', href: '/' },
+    { label: 'SOR7ED hub', href: 'https://www.sor7ed.com/' },
     { label: 'Toolbox', href: '/tools' },
-    { label: 'Quizzes & tools', href: '/quizzes-and-tools' },
     { label: 'Guidebooks', href: '/guidebooks' },
     { label: 'About', href: '/about' },
   ]
