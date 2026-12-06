@@ -145,3 +145,5 @@ Lead the black hero with “Make life a little easier”, the existing positioni
 Primary navigation uses the owner’s exact labels and order: SOR7ED WORKSHOP, SOR7ED LINK, SOR7ED ACCOUNT and SOR7ED HOME across the shared header. Quizzes are discovered on the homepage, Tools/Guides inside Workshop, and the demo inside Links. Keep About secondary rather than expanding the primary menu. The visible account shortcut is labelled SOR7ED ACCOUNT.
 
 Links now leads with the existing explainer video, enlarged in a viewport-height black hero, followed by the SOR7ED Links title and official tagline. Attempt muted inline autoplay with native controls; reduced-motion preference disables autoplay and pauses playback. Chrome installation follows the three-step explanation rather than leading the page. Links content is centered too; its separate demo remains further down.
+
+Above each hub navigation card, show a short centered explanation: Workshop offers free tools and plain-language everyday guides; Links keeps articles, videos and pages in WhatsApp for later. Each description stays with its matching card when stacked on phones.
