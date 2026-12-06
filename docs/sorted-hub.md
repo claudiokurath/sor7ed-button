@@ -117,3 +117,15 @@ Owner confirmed the name **SOR7ED WORKSHOP**. `/lab` redirects permanently to `/
 Final owner naming: **SOR7ED WORKSHOP**, containing **GUIDES** and **TOOLS**. Customer-facing Guidebooks labels become Guides; existing `/guidebooks` paths and CMS identifiers remain unchanged.
 
 Add a separate **SOR7ED LINKS** section on the hub after the quizzes, pointing directly to `/links`. Workshop contains Guides and Tools; Links has its own product page.
+
+## 6 December 2026 — supplied Workshop resource cards and catalogue previews
+
+Workshop uses the owner-supplied Tools and Guides HTML as two dark animated resource cards on yellow: a toolbox opens and a checklist draws itself. Existing local Anton/Jost fonts, #FFBA2E, keyboard focus, touch viewport entry and reduced-motion handling match the hub quiz cards. Its catalogue destinations stay separate.
+
+The new Planet deployment was missing its Notion publication integration. Restore NOTION_SECRET from the owner’s Notion Secrets Vault and NOTION_BLOG_DB_ID from the documented shared Blog source in Vercel, without exposing credentials. Verify the existing 16 guides and 3 tools load before publishing the 19 matching supplied card previews. No membership database or publication rules change.
+
+## 6 December 2026 — clearer section colours and spacing
+
+Owner requested a tidier homepage with each purpose visually grouped: black mission hero, charcoal quizzes, light-grey Workshop, yellow Links and white About. Remove the redundant delivery-instructions block; consolidate the values into the About section. The hero no longer reserves a full viewport after its extra artwork/buttons were removed. Use consistent responsive band spacing, anchor offsets and reduced-motion-aware smooth anchors.
+
+The Links promotion now uses the real `/widget.js` pill in its existing `data-demo` mode, labelled SEND A LINK, with a separate VISIT LINKS PAGE link. It opens the standard demo save window and only shows the tick after that window confirms the simulation. The notice explicitly states no WhatsApp message is sent; no real save/API key is used.

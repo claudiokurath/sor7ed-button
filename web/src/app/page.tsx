@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import FeaturedQuizzes from "./_home/FeaturedQuizzes";
+import ProductButtonDemo from "./_home/ProductButtonDemo";
 import HomeNav from "./_home/HomeNav";
 import { Footer } from "./_home/Sections";
 import "./_home/home.css";
@@ -26,16 +27,10 @@ export const metadata: Metadata = {
 
 /*
  * Hub order (owner update, 6 December 2026):
- * mission → optional quizzes → Links → how it connects → values → footer.
+ * mission → optional quizzes → Workshop → Links → About → footer.
  * Copy describes only what is live. Availability is not end-to-end delivery:
  * never imply that signing in or requesting confirms arrival in WhatsApp.
  */
-const connectSteps = [
- { n: "01", h: "Find a useful guide.", p: "Read practical guides and tool explanations on Planet SOR7ED. No account is needed to read." },
- { n: "02", h: "Request its supported resource through SOR7ED.", p: "Where a guide offers a resource, choose to keep it. The first time, sign in to your SOR7ED account and connect WhatsApp." },
- { n: "03", h: "Revisit it in WhatsApp or your saved library.", p: "SOR7ED asks WhatsApp to send it to your conversation and adds it to My saved, ready when you come back." },
-];
-
 export default function HomePage() {
  return (
       <div className="s7 s7--hub" id="top">
@@ -57,45 +52,40 @@ export default function HomePage() {
             </div>
           </section>
 
-          <FeaturedQuizzes />
+          <div className="s7-band--charcoal">
+            <FeaturedQuizzes />
+          </div>
 
-          <section className="s7-wrap s7-hub s7-links-intro" id="links" aria-labelledby="links-heading">
-            <p className="s7-eyebrow">Keep something useful</p>
-            <h2 className="s7-h2" id="links-heading">SOR7ED Links</h2>
-            <p className="s7-lede">Keep useful articles, videos and web pages in your WhatsApp thread. Ready when you want to come back to them.</p>
-            <a className="s7-btn s7-btn--primary" href="/links">Explore SOR7ED Links <span aria-hidden="true">→</span></a>
-          </section>
-
-          <section id="how-it-connects" className="s7-section s7-section--yellow" aria-labelledby="connect-heading">
+          <section className="s7-hub-band s7-band--grey" id="workshop" aria-labelledby="workshop-heading">
             <div className="s7-wrap">
-              <p className="s7-eyebrow">How it connects</p>
-              <h2 className="s7-h2" id="connect-heading">Find it. Keep it. Come back to it.</h2>
-              <ol className="s7-steps">
-                {connectSteps.map(step => (
-                  <li key={step.n} className="s7-step">
-                    <span className="s7-num">{step.n}</span>
-                    <h3 className="s7-h3">{step.h}</h3>
-                    <p>{step.p}</p>
-                  </li>
-                ))}
-              </ol>
-              <p className="s7-note">
-                Keeping a resource needs a SOR7ED account with WhatsApp connected. Signing in does not
-                confirm delivery: the save window shows whether the request was accepted or needs
-                attention, delivery can take a moment, and an inactive WhatsApp conversation may need
-                reopening before a message can be sent.
-              </p>
-
+              <p className="s7-eyebrow">Guides and tools</p>
+              <h2 className="s7-h2" id="workshop-heading">SOR7ED Workshop</h2>
+              <p className="s7-lede">Understand what’s going on. Find a practical next step. Explore guides and tools at your own pace.</p>
+              <a className="s7-btn s7-btn--primary" href="/workshop">Open the Workshop <span aria-hidden="true">→</span></a>
             </div>
           </section>
 
-          <section id="values" className="s7-wrap s7-hub" aria-labelledby="values-heading">
-            <p className="s7-eyebrow">What we stand for</p>
-            <h2 className="s7-h2" id="values-heading">More support. Less pressure.</h2>
-            <div className="s7-hub-grid">
-              <div className="s7-hub-card"><h3>No shame.</h3><p>Getting stuck does not make you lazy or a failure. You deserve useful help, without a lecture.</p></div>
-              <div className="s7-hub-card"><h3>Make it easier.</h3><p>Clear information, practical tools and one manageable next step. Less friction in the everyday things.</p></div>
-              <div className="s7-hub-card"><h3>Your pace.</h3><p>Different brains need different ways forward. Take what helps, leave what does not, and come back when you are ready.</p></div>
+          <section className="s7-hub-band s7-band--yellow" id="links" aria-labelledby="links-heading">
+            <div className="s7-wrap">
+              <p className="s7-eyebrow">Keep something useful</p>
+              <h2 className="s7-h2" id="links-heading">SOR7ED Links</h2>
+              <p className="s7-lede">Keep useful articles, videos and web pages in your WhatsApp thread. Ready when you want to come back to them.</p>
+              <ProductButtonDemo />
+              <a className="s7-product-page-link" href="/links">Visit Links page <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+
+          <section className="s7-hub-band s7-band--white" id="about" aria-labelledby="about-heading">
+            <div className="s7-wrap">
+              <p className="s7-eyebrow">About SOR7ED</p>
+              <h2 className="s7-h2" id="about-heading">Make life a little easier.</h2>
+              <p className="s7-lede">We build practical support for brains that work differently. Clear tools, useful information and less pressure in everyday life.</p>
+              <div className="s7-values-grid">
+                <div><h3>No shame.</h3><p>Getting stuck does not make you lazy or a failure. You deserve useful help, without a lecture.</p></div>
+                <div><h3>Make it easier.</h3><p>Clear information, practical tools and one manageable next step.</p></div>
+                <div><h3>Your pace.</h3><p>Take what helps, leave what does not, and come back when you are ready.</p></div>
+              </div>
+              <a className="s7-btn s7-btn--secondary" href="/about">About SOR7ED <span aria-hidden="true">→</span></a>
             </div>
           </section>
 

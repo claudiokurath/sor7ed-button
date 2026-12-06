@@ -572,3 +572,34 @@
 .s7-links-intro { text-align:center; }
 .s7-links-intro .s7-lede { max-width:40ch; margin-inline:auto; }
 .s7-links-intro .s7-btn { margin-top:24px; }
+
+/* Clear full-width bands group each part of the hub without full-screen gaps. */
+.s7--hub .s7-hero { min-height:0; padding-block:clamp(40px,5vw,72px) clamp(32px,4vw,56px); }
+.s7--hub #quizzes { padding-block:clamp(48px,6vw,80px); }
+.s7-band--charcoal { background:#141414; }
+.s7-hub-band { padding-block:clamp(48px,6vw,80px); scroll-margin-top:160px; text-align:center; }
+.s7-hub-band .s7-lede { max-width:46ch; margin-inline:auto; }
+.s7-hub-band .s7-btn { margin-top:28px; }
+.s7-band--grey { background:#e8e8e8; color:#111; }
+.s7-band--yellow { background:#FFBA2E; color:#111; }
+.s7-band--white { background:#fff; color:#111; }
+.s7-hub-band :is(.s7-h2,.s7-lede,.s7-eyebrow) { color:inherit; }
+.s7-hub-band .s7-eyebrow { opacity:.75; }
+.s7-hub-band .s7-btn--primary { border-color:#111; }
+.s7-band--yellow .s7-btn--primary { background:#111; border-color:#111; color:#FFBA2E; }
+.s7-band--white .s7-btn--secondary { border-color:#111; color:#111; }
+.s7-band--white .s7-btn--secondary:hover { background:#eee; }
+.s7-values-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; margin-top:36px; text-align:left; }
+.s7-values-grid h3 { font:400 clamp(26px,2.6vw,34px)/1.2 Anton,sans-serif; text-transform:uppercase; margin:0 0 12px; }
+.s7-values-grid p { margin:0; color:#333; font-size:1.125rem; }
+@media(max-width:680px) { .s7-values-grid { grid-template-columns:minmax(0,1fr); gap:24px; } }
+html:has(.s7--hub) { scroll-behavior:smooth; }
+@media(prefers-reduced-motion:reduce) { html:has(.s7--hub) { scroll-behavior:auto; } }
+
+.s7-product-demo { margin:28px auto 0; }
+.s7-product-demo [data-sor7ed] { display:flex; justify-content:center; min-height:68px; }
+.s7-product-demo p { margin:12px 0 0; font-size:.875rem; color:#333; }
+.s7-product-page-link { display:inline-flex; align-items:center; gap:12px; min-height:55px; margin-top:8px; text-underline-offset:5px; font-weight:500; }
+.s7-hub-band :is(a,button):focus-visible { outline:3px solid #111; outline-offset:5px; }
+
+.s7-hub-band .s7-h2 { margin-inline:auto; }
