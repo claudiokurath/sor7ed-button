@@ -10,7 +10,7 @@ export default function HomeNav({ linksPage = false, innerPage = false }: { link
   return (
     <header className="s7-nav s7-nav--shared">
       <a className="s7-brand" href={linksPage || innerPage ? "/" : "#top"} aria-label="SOR7ED home" onClick={closeMenu}><BrandLogo /></a>
-      <a className="s7-member-login" href="/account" onClick={closeMenu}>Member log in</a>
+      <a className="s7-member-login" href="/account" onClick={closeMenu}>SOR7ED ACCOUNT</a>
       <details ref={menuRef} className="s7-menu" onKeyDown={event => {
         if (event.key === "Escape") {
           closeMenu();
@@ -21,19 +21,10 @@ export default function HomeNav({ linksPage = false, innerPage = false }: { link
         <nav aria-label="Primary navigation" className="s7-menu-links" onClick={event => {
           if ((event.target as HTMLElement).closest("a")) closeMenu();
         }}>
-          <a href="/">SOR7ED hub</a>
-          <a href={linksPage || innerPage ? "/#quizzes" : "#quizzes"}>Quizzes</a>
-          <a href="/workshop">SOR7ED Workshop</a>
-          <a href="https://www.planetsorted.com/tools" rel="noopener">Tools <span aria-hidden="true">↗</span></a>
-          <a href="https://www.planetsorted.com/guidebooks" rel="noopener">Guides</a>
-          <a href="/links">Keep a link</a>
-          <a href="/account">My saved</a>
-          {linksPage ? <>
-            <a className="s7-menu-secondary" href="#how-it-works">How it works</a>
-            <a href="#demo">Try the demo</a>
-          </> : null}
-          <a className={linksPage ? undefined : "s7-menu-secondary"} href="/about">About SOR7ED</a>
-          <a href="/button/make">For websites</a>
+          <a href="/workshop">SOR7ED WORKSHOP</a>
+          <a href="/links">SOR7ED LINK</a>
+          <a href="/account">SOR7ED ACCOUNT</a>
+          <a href="/">SOR7ED HOME</a>
         </nav>
       </details>
     </header>

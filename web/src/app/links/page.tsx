@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import HomeNav from "../_home/HomeNav";
 import HeroDemo from "../_home/HeroDemo";
+import LinksHeroVideo from "./LinksHeroVideo";
 import "../_home/home.css";
 import styles from "./links.module.css";
 
@@ -42,36 +43,12 @@ export default function LinksPage() {
       </a>
       <HomeNav linksPage />
       <main id="links-main">
-        <section className={styles.hero} aria-labelledby="links-heading">
-          <p className={styles.eyebrow}>SOR7ED Links</p>
-          <h1 className={styles.heading} id="links-heading">
-            <span>Keep the good stuff.</span>
-            <span>In your <em>WhatsApp.</em></span>
-          </h1>
-          <p className={styles.intro}>
-            That article you meant to read. That video worth another look. Give
-            it a place you’ll remember to check: your WhatsApp thread.
-          </p>
-          <a className={styles.primary} href={storeUrl}>
-            Add to Chrome <span className={styles.arrow} aria-hidden="true">↗</span>
-          </a>
-          <p className={styles.requirements}>
-            For desktop Chrome. A SOR7ED account and WhatsApp connection are
-            required.
-          </p>
-        </section>
-
-        <section className={styles.explainer} aria-labelledby="links-video-heading">
-          <p className={styles.eyebrow}>See it in action</p>
-          <h2 id="links-video-heading">HOW SOR7ED LINKS WORKS</h2>
-          <video controls muted playsInline preload="none" width={1920} height={1080}
-            poster="/media/sor7ed-links-explainer-poster.jpg"
-            aria-label="How SOR7ED Links saves useful links to WhatsApp"
-            aria-describedby="links-video-note">
-            <source src="/media/sor7ed-links-explainer.mp4" type="video/mp4" />
-            <a href="/media/sor7ed-links-explainer.mp4">Watch the SOR7ED Links explainer</a>
-          </video>
-          <p id="links-video-note">28 seconds. Play when you’re ready. Sound optional.</p>
+        <section className={`${styles.hero} ${styles.videoHero}`} aria-labelledby="links-heading">
+          <LinksHeroVideo />
+          <h1 className={styles.heading} id="links-heading">SOR7ED <em>Links</em></h1>
+          <p className={styles.tagline}>Live your life the SOR7ED way.</p>
+          <p className={styles.intro}>Keep the good stuff. In your WhatsApp.</p>
+          <p className={styles.videoNote} id="links-video-note">28 seconds · Sound optional</p>
         </section>
 
         <section id="how-it-works" className={styles.stepsSection} aria-labelledby="how-heading">
@@ -107,6 +84,16 @@ export default function LinksPage() {
               </li>
             </ol>
           </div>
+        </section>
+
+        <section className={styles.installSection} aria-labelledby="install-heading">
+          <h2 id="install-heading">Keep your next useful link.</h2>
+          <a className={styles.primary} href={storeUrl}>
+            Add to Chrome <span className={styles.arrow} aria-hidden="true">↗</span>
+          </a>
+          <p className={styles.requirements}>
+            For desktop Chrome. A SOR7ED account and WhatsApp connection are required.
+          </p>
         </section>
 
         <section id="demo" className="s7-wrap s7-home-demo" aria-label="Try saving a sample link">

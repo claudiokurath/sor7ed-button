@@ -627,3 +627,21 @@ html:has(.s7--hub) { scroll-behavior:smooth; }
   .s7--hub .s7-values-grid h3 { font-size:clamp(2rem,8.5vw,2.5rem); }
   .s7--hub .s7-hub-band .s7-lede { font-size:1rem; line-height:1.6; }
 }
+
+/* One centered introduction, then clear white and yellow navigation bands. */
+.s7--hub .s7-hero { min-height:calc(125svh - 139px); align-content:center; padding-block:40px; }
+.s7--hub .s7-hero .s7-values-grid { max-width:1000px; margin:36px auto 0; text-align:center; scroll-margin-top:160px; }
+.s7--hub .s7-hero .s7-values-grid h2 { margin:0 0 12px; font:400 clamp(26px,2.6vw,34px)/1.2 Anton,sans-serif; text-transform:uppercase; color:#FFBA2E; }
+.s7--hub .s7-hero .s7-values-grid p { margin:0; color:#d4d4d4; font-size:1.0625rem; line-height:1.5; }
+.s7-hero-about-link { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:44px; margin-top:24px; text-underline-offset:5px; }
+.s7-hero-about-link:focus-visible { outline:3px solid #FFBA2E; outline-offset:4px; }
+.s7-quiz-band { text-align:center; }
+.s7-quiz-band .s7-h2 { margin-inline:auto; color:#111; }
+.s7-quiz-band :is(.s7-eyebrow,.s7-quiz-detail) { color:#555; }
+.s7-quiz-band .qh-card:focus-visible { outline-color:#111; }
+@media(max-width:767px) {
+  .s7--hub .s7-hero { min-height:calc(100svh - 69px); padding-block:32px; }
+  .s7--hub .s7-hero .s7-values-grid { gap:24px; margin-top:28px; }
+  .s7--hub .s7-hero .s7-values-grid h2 { font-size:2rem; }
+  .s7--hub .s7-hero .s7-values-grid p { font-size:1rem; }
+}

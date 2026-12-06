@@ -208,20 +208,15 @@
   .primary:hover { transform:none; }
 }
 
-.explainer {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 48px 20px 64px;
-  text-align: center;
-}
-.explainer video {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  background: #141414;
-  border: 1px solid #333;
-  border-radius: 12px;
-}
-.explainer video:focus-visible { outline: 3px solid var(--yellow); outline-offset: 5px; }
-.explainer > p:last-child { color: #b5b5b5; font-size: 1rem; margin-top: 16px; }
+.page { text-align:center; }
+.page h2 { text-transform:uppercase; }
+.steps h3 { font:400 28px/1.2 LinksAnton, Impact, sans-serif; text-transform:uppercase; }
+.videoHero { min-height:calc(100svh - 127px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding-block:24px; }
+.videoHero .heading { font-size:clamp(2.5rem,4vw,4rem); }
+.heroVideo { display:block; width:100%; max-width:1120px; height:auto; max-height:48svh; aspect-ratio:16/9; object-fit:contain; background:#000; }
+.heroVideo:focus-visible { outline:3px solid var(--yellow); outline-offset:5px; }
+.tagline { margin:0; color:var(--yellow); font-size:clamp(1rem,1.6vw,1.25rem); }
+.videoHero .intro { margin:0; font-size:clamp(1rem,1.5vw,1.25rem); }
+.videoNote { margin:0; color:#b5b5b5; font-size:.875rem; }
+.installSection { padding:64px 24px; background:#141414; }
+@media(max-width:767px) { .videoHero { min-height:calc(100svh - 69px); padding-inline:20px; } }

@@ -48,3 +48,9 @@
 @media(max-width:767px) {
   .qh-card .qh-q { font-size:clamp(2.4rem,10vw,2.75rem); line-height:1.05; }
 }
+
+/* Center card labels, headings and supporting copy consistently. */
+.qh-card { text-align:center; }
+.qh-tag { align-self:center; }
+.qh-foot { flex-direction:column; justify-content:center; text-align:center; }
+.qh-foot > span:first-child { flex:initial; width:100%; }

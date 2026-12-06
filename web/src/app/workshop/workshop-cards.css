@@ -48,3 +48,9 @@
 .wc-card:focus-visible{outline:3px solid #000;outline-offset:5px}
 @media(max-width:680px){.wc-quiz{grid-template-columns:minmax(0,1fr);max-width:420px;padding:24px 20px;gap:28px}}
 @media(prefers-reduced-motion:reduce){.wc-card:hover,.wc-card:focus-visible,.wc-card.is-on{transform:none}.wc-card .wc-lid{transform:none!important}.wc-card .wc-pop{transform:translateY(72px)!important}.wc-card .wc-spark{opacity:0!important}.wc-card .wc-line,.wc-card .wc-chk{stroke-dashoffset:0!important}}
+
+/* Center card labels, headings and supporting copy consistently. */
+.wc-card { text-align:center; }
+.wc-tag { align-self:center; }
+.wc-foot { flex-direction:column; justify-content:center; text-align:center; }
+.wc-foot > span:first-child { flex:initial; width:100%; }

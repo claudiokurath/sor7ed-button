@@ -22,7 +22,9 @@ export default function HubNavigationCards() {
   }, []);
   return (
     <nav className="hc-grid" ref={grid} aria-label="Explore SOR7ED">
-<a className="hc-card" id="workshop" href="/workshop">
+<div className="hc-destination" id="workshop">
+  <p className="hc-description"><strong>SOR7ED WORKSHOP</strong>Free tools and plain-language guides to help with everyday life. Explore at your own pace.</p>
+  <a className="hc-card" href="/workshop">
     <h2 className="hc-tag">SOR7ED WORKSHOP</h2>
     <div className="hc-art"><svg viewBox="0 0 300 260" aria-hidden="true">
       <g><path className="hc-spark" d="M48 60v22M37 71h22" stroke="#FFBA2E" strokeWidth="5" strokeLinecap="round"/><circle className="hc-spark" cx="262" cy="160" r="7" fill="#FFBA2E"/><path className="hc-spark" d="M240 200v20M230 210h20" stroke="#FFBA2E" strokeWidth="5" strokeLinecap="round"/><circle className="hc-spark" cx="52" cy="210" r="5" fill="#FFBA2E"/></g>
@@ -32,7 +34,10 @@ export default function HubNavigationCards() {
     <h3 className="hc-q">Where do you even start?</h3>
     <div className="hc-foot"><span>Tools and guides. Your pace.</span><span className="hc-go"><span>Open it</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
   </a>
-  <a className="hc-card" id="links" href="/links">
+  </div>
+  <div className="hc-destination" id="links">
+  <p className="hc-description"><strong>SOR7ED LINKS</strong>Keep useful articles, videos and web pages in WhatsApp, ready to find again when you need them.</p>
+  <a className="hc-card" href="/links">
     <h2 className="hc-tag">SOR7ED LINKS</h2>
     <div className="hc-art"><svg viewBox="0 0 300 260" aria-hidden="true">
       <g className="hc-bub"><path d="M150 46 h104 a18 18 0 0 1 18 18 v52 a18 18 0 0 1 -18 18 h-74 l-26 20 v-20 a18 18 0 0 1 -18 -18 v-52 a18 18 0 0 1 18 -18 z" fill="#FFBA2E"/>
@@ -44,6 +49,7 @@ export default function HubNavigationCards() {
     <h3 className="hc-q">Where did that link go?</h3>
     <div className="hc-foot"><span>One tap. Straight to WhatsApp.</span><span className="hc-go"><span>Get it</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
   </a>
+  </div>
     </nav>
   );
 }
