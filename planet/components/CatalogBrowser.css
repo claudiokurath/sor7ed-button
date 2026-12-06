@@ -6,7 +6,7 @@
 .sorted-catalog-count { padding:0 0 24px; text-align:center; color:#aaa; font:400 11px/1.5 var(--font-jetbrains-mono),monospace; text-transform:uppercase; letter-spacing:.08em; }
 .sorted-catalog-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; align-items:stretch; }
 .sorted-guide-index { border-top:1px solid var(--sor7ed-section-border); }
-.sorted-guide-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; align-items:stretch; }
+.sorted-guide-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:stretch; }
 .sorted-guide-book { min-width:0; background:#000; border:1px solid var(--book-accent); border-color:color-mix(in srgb,var(--book-accent) 65%,transparent); }
 .sorted-guide-book:hover { border-color:var(--book-accent); }
 .sorted-guide-book > a { position:relative; display:flex; flex-direction:column; gap:16px; height:100%; min-height:280px; aspect-ratio:1; padding:22px; text-align:left; text-decoration:none; }
