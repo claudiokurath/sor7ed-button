@@ -26,8 +26,8 @@ export const metadata: Metadata = {
 };
 
 /*
- * Hub order (Stage 1, approved 3 December 2026):
- * mission → three entrances → how it connects → values → optional reflections → footer.
+ * Hub order (owner update, 6 December 2026):
+ * mission → explainer → optional quizzes → entrances → how it connects → values → footer.
  * Copy describes only what is live. Availability is not end-to-end delivery:
  * never imply that signing in or requesting confirms arrival in WhatsApp.
  */
@@ -102,6 +102,19 @@ export default function HomePage() {
             </div>
           </section>
 
+          <section className="s7-wrap s7-hub-video" aria-label="Watch how SOR7ED helps">
+              <div className="s7-hub-explainer">
+                <video controls muted playsInline preload="none" width={1920} height={1080}
+                  poster="/media/planet-sorted-explainer-poster.jpg" aria-label="How SOR7ED helps">
+                  <source src="/media/planet-sorted-explainer.mp4" type="video/mp4" />
+                  <a href="/media/planet-sorted-explainer.mp4">Watch the SOR7ED explainer</a>
+                </video>
+                <p>28 seconds. Play when you’re ready. Sound optional.</p>
+              </div>
+          </section>
+
+          <FeaturedQuizzes />
+
           <section id="choose" className="s7-wrap s7-hub" aria-labelledby="hub-heading">
             <p className="s7-eyebrow">The SOR7ED hub</p>
             <h2 className="s7-h2" id="hub-heading">What would help today?</h2>
@@ -137,14 +150,7 @@ export default function HomePage() {
                 attention, delivery can take a moment, and an inactive WhatsApp conversation may need
                 reopening before a message can be sent.
               </p>
-              <div className="s7-hub-explainer">
-                <video controls muted playsInline preload="none" width={1920} height={1080}
-                  poster="/media/planet-sorted-explainer-poster.jpg" aria-label="How SOR7ED helps">
-                  <source src="/media/planet-sorted-explainer.mp4" type="video/mp4" />
-                  <a href="/media/planet-sorted-explainer.mp4">Watch the SOR7ED explainer</a>
-                </video>
-                <p>28 seconds. Play when you’re ready. Sound optional.</p>
-              </div>
+
             </div>
           </section>
 
@@ -158,7 +164,6 @@ export default function HomePage() {
             </div>
           </section>
 
-          <FeaturedQuizzes />
         </main>
 
         <Footer />

@@ -549,7 +549,8 @@
 @media(max-width:900px) { .s7-quiz-card { flex-basis:calc((100% - 24px)/2); } }
 @media(max-width:600px) { .s7-quiz-card { flex-basis:88%; } .s7-quiz-caption { padding:24px; } .s7-quiz-heading { align-items:flex-start; gap:12px; } .s7-quiz-heading .s7-h2 { font-size:2rem; } .s7-quiz-caption h3 { font-size:2.4rem; } }
 
-.s7-hub-explainer { max-width:920px; margin:36px auto 0; }
-.s7-hub-explainer video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#141414; border:1px solid #000; border-radius:12px; }
-.s7-hub-explainer video:focus-visible { outline:3px solid #000; outline-offset:4px; }
-.s7-hub-explainer p { text-align:center; font-size:1rem; color:#292000; margin:16px 0 0; }
+.s7-hub-video { background:#000; padding-block:0 48px; }
+.s7-hub-explainer { max-width:760px; margin:0 auto; }
+.s7-hub-explainer video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#000; border:1px solid #333; border-radius:12px; }
+.s7-hub-explainer video:focus-visible { outline:3px solid var(--sor7ed-yellow); outline-offset:4px; }
+.s7-hub-explainer p { text-align:center; font-size:1rem; color:#b5b5b5; margin:16px 0 0; }
