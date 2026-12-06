@@ -129,3 +129,7 @@ The new Planet deployment was missing its Notion publication integration. Restor
 Owner requested a tidier homepage with each purpose visually grouped: black mission hero, charcoal quizzes, light-grey Workshop, yellow Links and white About. Remove the redundant delivery-instructions block; consolidate the values into the About section. The hero no longer reserves a full viewport after its extra artwork/buttons were removed. Use consistent responsive band spacing, anchor offsets and reduced-motion-aware smooth anchors.
 
 The Links promotion now uses the real `/widget.js` pill in its existing `data-demo` mode, labelled SEND A LINK, with a separate VISIT LINKS PAGE link. It opens the standard demo save window and only shows the tick after that window confirms the simulation. The notice explicitly states no WhatsApp message is sent; no real save/API key is used.
+
+## 6 December 2026 — phone proportions
+
+Use an unzoomed layout below 768px with a single-row shared header: flexible logo, visible member login and menu button. Keep 44px controls and anchor offsets below the shorter header. Tune phone heading sizes, gutters and section spacing separately from the owner's 80% desktop scale. Quiz cards retain their artwork and animations but use compact content-driven heights and 112px illustrations instead of the tall poster aspect ratio.
