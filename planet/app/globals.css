@@ -323,17 +323,12 @@ p {
 }
 @media (max-width: 380px) { .sorted-about-domains { grid-template-columns: 1fr; } }
 
-/* White ink on dark surfaces; inherit dark ink on light surfaces. */
+/* Preserve the supplied wordmark's white lettering and yellow O. */
 .sorted-brand-logo {
   display: inline-block;
   flex-shrink: 0;
   aspect-ratio: 1832 / 430;
-  background-color: currentColor;
-  mask-image: url('/images/sor7ed-logo-white.png');
-  mask-mode: luminance;
-  mask-size: contain;
-  mask-position: center;
-  mask-repeat: no-repeat;
+  object-fit: contain;
 }
 @media print { .sorted-brand-logo { color: black !important; print-color-adjust: exact; } }
 

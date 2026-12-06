@@ -8,7 +8,7 @@ Build the desktop Firefox package from the repository root:
 npm run extension:package:firefox
 ```
 
-The output is `dist/SOR7ED-Links-Firefox-v0.2.7.zip`. It contains
+The output is `dist/SOR7ED-Links-Firefox-v0.2.8.zip`. It contains
 `manifest.json` at its root, the shared background module and the existing
 approved extension icons. Requires Firefox 140 or later. Firefox for Android
 is not included: the existing desktop popup flow needs separate mobile testing.

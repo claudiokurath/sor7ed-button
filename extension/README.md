@@ -28,7 +28,7 @@ See `docs/consumer-account-extension.md` for account handling and the explicit
 development-only origin override used by local verification.
 
 The Chrome Web Store package name is SOR7ED Links — Save to WhatsApp; its short name is SOR7ED Links. It is pronounced “Sorted Links”. Both spellings appear in the supplied store copy; search matching is controlled by the store, not a manifest alias. The approved toolbar vector
-source is extension/brand/scribble-circle-yellow.svg; the icon builder exports its PNGs
+source is the O from `brand/sor7ed-master.svg`; the icon builder exports its PNGs
 at every required toolbar/store size. Re-upload the ZIP under Package to update
 the listing name; editing the listing description does not change that name.
 
@@ -37,7 +37,7 @@ paste into the Chrome Web Store listing. The package updates its manifest title
 and summary; uploading a ZIP does not replace the separately edited full store
 description. The archive contains `manifest.json` directly at its root.
 
-The yellow badge uses #FFBA2E with a black scribble and transparent corners.
+The badge preserves the supplied yellow O and black scribble on black. The old vector files are historical and are not used to build active icons.
 Small PNG sizes use optical stroke adjustments to retain legibility. The
 original standalone bold logo remains in extension/brand/scribble-bold.svg.
 
