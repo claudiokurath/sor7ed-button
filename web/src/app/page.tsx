@@ -13,13 +13,13 @@ export const metadata: Metadata = {
   type: "website",
   url: "https://www.sor7ed.com",
   siteName: "SOR7ED",
-  title: "SOR7ED — worry less, live more",
+  title: "SOR7ED — Live your life the SOR7ED way.",
   description: "Find help. Keep something useful. Return to your saved resources.",
   images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SOR7ED — your links, tools and member hub." }],
  },
  twitter: {
   card: "summary_large_image",
-  title: "SOR7ED — worry less, live more",
+  title: "SOR7ED — Live your life the SOR7ED way.",
   description: "Find help. Keep something useful. Return to your saved resources.",
   images: ["/opengraph-image"],
  },
@@ -37,8 +37,8 @@ const entrances = [
   label: "Find help",
   title: "Planet SOR7ED",
   body: "Explore practical guides and tool explanations on Planet SOR7ED. Public reading needs no account.",
-  href: "https://www.planetsorted.com",
-  action: "Explore Planet SOR7ED",
+  href: "https://www.planetsorted.com/tools",
+  action: "Explore tools and guides",
   external: true,
  },
  {
@@ -87,7 +87,7 @@ export default function HomePage() {
           <section className="s7-wrap s7-hero" aria-labelledby="hero-title">
             <div className="s7-hero-copy">
               <HeroScribble />
-              <p className="s7-eyebrow">Worry less. Live more.</p>
+              <p className="s7-eyebrow">Live your life the SOR7ED way.</p>
               <h1 id="hero-title" className="s7-h1">
                 Practical support for brains that
                 <em>work differently.</em>
@@ -137,6 +137,14 @@ export default function HomePage() {
                 attention, delivery can take a moment, and an inactive WhatsApp conversation may need
                 reopening before a message can be sent.
               </p>
+              <div className="s7-hub-explainer">
+                <video controls muted playsInline preload="none" width={1920} height={1080}
+                  poster="/media/planet-sorted-explainer-poster.jpg" aria-label="How SOR7ED helps">
+                  <source src="/media/planet-sorted-explainer.mp4" type="video/mp4" />
+                  <a href="/media/planet-sorted-explainer.mp4">Watch the SOR7ED explainer</a>
+                </video>
+                <p>28 seconds. Play when you’re ready. Sound optional.</p>
+              </div>
             </div>
           </section>
 

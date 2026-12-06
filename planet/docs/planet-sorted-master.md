@@ -32,6 +32,8 @@
 
 ## Executive Summary
 
+**6 December 2026 — main hub and quiz placement:** SOR7ED.com is the main hub and the only quiz-discovery listing. Planet Sorted’s homepage redirects permanently there; `/quizzes-and-tools` redirects to the hub’s `#quizzes` section. Existing quiz, tool and guide routes continue working. The Procrastination Animal intro icon row is removed. Money Reset belongs with Tools. Synced Notion cover images use the same-origin image optimizer; external CMS covers retain direct loading.
+
 **5 December 2026 — Notion preview covers:** Tool and guidebook catalogues select and pass the existing synced `cover_image` into compact preview cards. Artwork is contained rather than cropped, lazy-loaded, and omitted if unavailable. The existing Notion cover sync, published-content checks and category grid remain authoritative; no substitute tool artwork is added.
 
 **5 December 2026 — Procrastination Animal:** `/procrastination-animal` is a free, browser-only six-question reflection linked from Quizzes and tools. It retains the owner-supplied Bear, Magpie, Possum and Squirrel copy, one-point answer counts and earliest-selected tie resolution. Black/charcoal, #FFBA2E and uppercase Anton match the site. No login, storage, account creation or message delivery is added.

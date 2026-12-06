@@ -25,7 +25,10 @@ export default function HomeNav({ linksPage = false }: { linksPage?: boolean }) 
         <nav aria-label="Primary navigation" className="s7-menu-links" onClick={event => {
           if ((event.target as HTMLElement).closest("a")) closeMenu();
         }}>
-          <a href="https://www.planetsorted.com" rel="noopener">Find help <span aria-hidden="true">↗</span></a>
+          <a href="/">SOR7ED hub</a>
+          <a href={linksPage ? "/#quizzes" : "#quizzes"}>Quizzes</a>
+          <a href="https://www.planetsorted.com/tools" rel="noopener">Tools <span aria-hidden="true">↗</span></a>
+          <a href="https://www.planetsorted.com/guidebooks" rel="noopener">Guidebooks</a>
           <a href="/links">Keep a link</a>
           <a href="/account">My saved</a>
           {linksPage ? <>

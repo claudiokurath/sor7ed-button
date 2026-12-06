@@ -30,4 +30,4 @@ PERSISTENT RULES FOR THIS PROJECT — DO NOT MODIFY WITHOUT EXPLICIT INSTRUCTION
 
 7. Never expose raw error codes to users. All user-facing errors must be plain English.
 
-8. planetsorted.com is the primary domain. Never use sor7ed.com as a primary URL in any code or copy.
+8. Owner decision, 6 December 2026: SOR7ED.com is the main website and hub. Redirect the Planet Sorted homepage there; preserve Planet Sorted canonical URLs for existing tools, guidebooks and individual quizzes. Quiz discovery belongs only on the SOR7ED hub homepage.

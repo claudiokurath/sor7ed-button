@@ -75,3 +75,7 @@ signature), www.planetsorted.com and the SOR7ED Links Chrome Web Store listing.
 These confirm **availability only**. Sign-in, WhatsApp connection, saving,
 resource requests and delivery were not exercised end to end, and nothing on
 the homepage should be read as evidence that they work.
+
+## Main entrance and quiz discovery — 6 December 2026
+
+SOR7ED.com is the main website. Planet Sorted’s homepage redirects to it, while deep tool, guide and quiz URLs continue serving the public content. Quiz previews appear only on the SOR7ED homepage at `#quizzes`, including Procrastination Animal. Hub navigation links directly to `/tools` and `/guidebooks` on Planet Sorted so the homepage redirect cannot create a navigation loop. The old mixed `/quizzes-and-tools` URL redirects back to the hub.

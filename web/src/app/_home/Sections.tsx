@@ -166,7 +166,7 @@
         <div className="s7-wrap s7-footer-inner">
           <p>© {new Date().getFullYear()} SORTED LIMITED</p>
           <nav aria-label="Footer" className="s7-footerlinks">
-            <a href="https://www.planetsorted.com" rel="noopener">PLANET SOR7ED ↗</a>
+            <a href="https://www.planetsorted.com/tools" rel="noopener">PLANET SOR7ED ↗</a>
             <a href="/links">SOR7ED Links</a>
             <a href="/account">My saved</a>
             <a href="/about">About and vision</a>
