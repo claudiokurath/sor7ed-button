@@ -39,7 +39,7 @@ const connectSteps = [
 
 export default function HomePage() {
  return (
-      <div className="s7" id="top">
+      <div className="s7 s7--hub" id="top">
         <a className="s7-skip" href="#main">Skip to main content</a>
         <HomeNav />
 

@@ -93,3 +93,6 @@ Current order: hero → explainer on black → quizzes → how it connects → v
 
 The shared hub/Links header now has a visible top-right **MEMBER LOG IN** link
 to `/account`, which keeps the existing signed-in/account and signed-out/sign-in routing.
+
+The homepage now renders at 80% scale (including headings, media, cards and spacing).
+Primary controls retain a 44px rendered minimum height. Other app/account screens retain their sizing.
